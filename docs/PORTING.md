@@ -41,12 +41,12 @@ Status: todo / stub (route exists, placeholder) / done. A port keeps layout, cop
 | Blueprint | /app/blueprint | E9 | stub |
 | Reports | /app/reports | E7 E8 7.5 | stub |
 | Studio | /app/studio | E4 | stub |
-| Simulations | /app/library | E5 | stub |
+| Simulations | /app/library | E5 | done (fixtures; wizard + bundles to wire) |
 | Candidate run | /c/[code], /run/[id] | E6 | stub |
-| People | /app/people | E2.2-2.4 | stub |
+| People | /app/people | E2.2-2.4 | directory done (fixtures); invites, permissions matrix, audit log todo |
 | Approvals | /app/approvals | HITL | stub |
 | Workspace Intelligence | /app/blueprint (import tab) | Blueprint data | stub |
-| Integrations | /app/integrations | E10 | stub |
-| Models | /app/models | E3 E9 | stub |
+| Integrations | /app/integrations | E10 | catalogue done; detail panel, API keys, webhooks todo |
+| Models | /app/models | E3 E9 | keys + benchmark + routing export done (fixtures) |
 | Settings | /app/settings | E1.2 E11 | stub |
 | Candexa assistant | panel in shell | cross-cutting | shell only |

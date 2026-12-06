@@ -29,3 +29,20 @@ export function PageHeader({ title, blurb }: { title: string; blurb?: string }) 
     </div>
   );
 }
+
+export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+  return (
+    <div style={{ overflow: 'auto', background: '#fff', border: '1px solid var(--cx-line)', borderRadius: 16 }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+        <thead><tr>{head.map((h) => <th key={h} scope="col" style={{ textAlign: 'left', padding: '12px 16px', fontSize: 12, color: 'var(--cx-muted)', fontWeight: 600, borderBottom: '1px solid var(--cx-line)', whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  );
+}
+export const td: React.CSSProperties = { padding: '12px 16px', borderBottom: '1px solid var(--cx-line)', maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
+
+export function Chip({ children, tone = 'neutral' }: { children: React.ReactNode; tone?: 'neutral' | 'ok' | 'warn' | 'accent' }) {
+  const c = { neutral: ['#F7F1EC', 'var(--cx-ink-2)'], ok: ['var(--cx-ok-bg)', 'var(--cx-ok)'], warn: ['#FFF1E6', 'var(--cx-warn)'], accent: ['var(--cx-tint)', 'var(--cx-accent)'] }[tone];
+  return <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: 999, fontSize: 12, fontWeight: 500, background: c[0], color: c[1], whiteSpace: 'nowrap' }}>{children}</span>;
+}

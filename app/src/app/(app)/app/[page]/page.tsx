@@ -6,6 +6,14 @@ import { PAGE_SPEC } from '@/lib/pages';
 import { useSession } from '@/lib/session';
 import { PageHeader } from '@/components/ui';
 import { Dashboard } from '@/features/dashboard/Dashboard';
+import { People } from '@/features/people/People';
+import { Library } from '@/features/library/Library';
+import { Models } from '@/features/models/Models';
+import { Integrations } from '@/features/integrations/Integrations';
+
+const FEATURES: Partial<Record<PageKey, () => React.ReactElement>> = {
+  dashboard: () => <Dashboard />, people: () => <People />, library: () => <Library />, models: () => <Models />, integrations: () => <Integrations />,
+};
 
 export default function AppPage() {
   const { page } = useParams<{ page: string }>();
@@ -22,7 +30,8 @@ export default function AppPage() {
 
   if (!known) notFound();
   if (!allowed) return null;
-  if (key === 'dashboard') return <Dashboard />;
+  const Feature = FEATURES[key];
+  if (Feature) return Feature();
 
   const spec = PAGE_SPEC[key];
   return (
