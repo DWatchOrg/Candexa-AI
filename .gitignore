@@ -6,3 +6,10 @@ node_modules/
 *.bak
 *.bak2
 .DS_Store
+.next/
+dist/
+*.tsbuildinfo
+.terraform/
+*.tfstate*
+coverage/
+next-env.d.ts

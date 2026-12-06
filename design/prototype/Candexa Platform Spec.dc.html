@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="814bede0-9b7a-46d5-86a0-9c6c8adf4f4b"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Candexa · Platform inventory &amp; build spec</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FBF7F4;color:#20191D;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}*,*::before,*::after{box-sizing:border-box}a{color:#C3540F;text-underline-offset:3px}a:hover{color:#9A410B}</style>
+</helmet>
+<main style="max-width:1040px;margin:0 auto;padding:56px 28px 96px;display:flex;flex-direction:column;gap:40px">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#C3540F">CANDEXA · 22 OCT 2026 · SOURCE OF TRUTH: PRD (15 OCT)</span>
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:44px;line-height:1.08;letter-spacing:-0.015em;text-wrap:pretty">Platform inventory and build spec</h1>
+    <p style="margin:0;font-size:17px;line-height:1.55;color:#3A3035;max-width:720px;text-wrap:pretty">Everything now designed in the Candexa app, mapped to PRD stories, followed by the database, integration and event-capture plan for the build. Rule throughout: Candexa never pays for or resells inference, and every integration is free to build against.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px"><span style="padding:5px 12px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(32,25,29,.08)">14 areas · 60+ screens and states</span><span style="padding:5px 12px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(32,25,29,.08)">All 11 PRD epics covered in the front end</span><span style="padding:5px 12px;border-radius:999px;background:#FFF1E6;color:#9A410B;font-weight:600">4 sections added in this pass</span></div>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">1 · Added in this pass</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px">
+      <div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:15px">Model benchmark</b><span style="font-size:13px;color:#5E5358">Models page</span><span style="font-size:14px;line-height:1.5;color:#3A3035">Per-task leaderboard (score, cost per run, latency) for every connected model, recommended model plus fallback, routing JSON download. Recommend, never switch.</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A410B">E9 · 9.1, 9.2</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:15px">API &amp; webhooks</b><span style="font-size:13px;color:#5E5358">Integrations page · All or Developer</span><span style="font-size:14px;line-height:1.5;color:#3A3035">Scoped API keys with revoke, webhook endpoints with subscribed events, signed delivery log with retry, OpenAPI link.</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A410B">E10 · 10.1, 10.2</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:15px">Simulation health and fairness</b><span style="font-size:13px;color:#5E5358">Reports · simulation list</span><span style="font-size:14px;line-height:1.5;color:#3A3035">Completion, median time, score spread, rating and trap difficulty for builders. Four-fifths adverse-impact check from voluntary self-ID, shown at n ≥ 30.</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A410B">E8 report table · 7.5</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:15px">Ready-made bundles</b><span style="font-size:13px;color:#5E5358">Simulations library</span><span style="font-size:14px;line-height:1.5;color:#3A3035">Short Baseline, Practitioner, Builder, Engineering and Leader, each one click into a campaign or forkable into Studio.</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A410B">E5 · 5.6</span></div>
+    </div>
+    <span style="font-size:13px;color:#5E5358">Nothing existing was changed. The previous version is saved as “Candexa App -pre-PRD build-”.</span>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">2 · What is on the platform</h2>
+    <div style="border-radius:18px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07);overflow-x:auto"><div style="min-width:760px;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:16px;padding:12px 20px;font-size:12px;color:#5E5358;border-bottom:1px solid rgba(32,25,29,.07)"><span>Area</span><span>Screens and what they do</span><span>PRD</span></div>
+      <sc-for list="{{ inv }}" as="r" hint-placeholder-count="14"><div style="display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:16px;padding:14px 20px;border-bottom:1px solid rgba(32,25,29,.05);font-size:14px;line-height:1.5"><b>{{ r.a }}</b><span style="color:#3A3035">{{ r.d }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5E5358">{{ r.p }}</span></div></sc-for>
+    </div></div>
+    <span style="font-size:13px;color:#5E5358;line-height:1.5">Level names in the product are Aware → Assisted → Fluent → Advanced → Leading (your decision), mapped 1:1 to the PRD bands 0–29 / 30–49 / 50–69 / 70–84 / 85–100. The PRD’s Passenger…Commander names are not used.</span>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">3 · Still to design or decide</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
+      <sc-for list="{{ todo }}" as="t" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:14px">{{ t.t }}</b><span style="font-size:13px;line-height:1.5;color:#3A3035">{{ t.d }}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">4 · Integration plan with no added cost</h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#3A3035;max-width:760px">Every source below is either data Candexa already produces, a free read-only admin API, or a file the customer already has. Model calls only happen when the customer starts them, on the customer’s own key, with a cost estimate shown first and a workspace spend cap enforced.</p>
+    <div style="border-radius:18px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07);overflow-x:auto"><div style="min-width:820px;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:180px minmax(0,1.4fr) minmax(0,1fr) 110px 90px;gap:14px;padding:12px 20px;font-size:12px;color:#5E5358;border-bottom:1px solid rgba(32,25,29,.07)"><span>Source</span><span>How</span><span>Feeds</span><span>Cost to user</span><span>When</span></div>
+      <sc-for list="{{ integ }}" as="r" hint-placeholder-count="10"><div style="display:grid;grid-template-columns:180px minmax(0,1.4fr) minmax(0,1fr) 110px 90px;gap:14px;padding:13px 20px;border-bottom:1px solid rgba(32,25,29,.05);font-size:13px;line-height:1.5"><b style="font-size:14px">{{ r.s }}</b><span style="color:#3A3035">{{ r.h }}</span><span style="color:#5E5358">{{ r.f }}</span><span style="font-weight:600;color:#2F7D4F">{{ r.c }}</span><span style="color:#5E5358">{{ r.w }}</span></div></sc-for>
+    </div></div>
+    <span style="font-size:12px;color:#5E5358;line-height:1.5">Vendor API availability and licence requirements were not re-checked today. Confirm each (especially Microsoft sign-in logs, which need an Entra ID P1 tenant) before building.</span>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">5 · Listening to everything, feeding the Blueprint</h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#3A3035;max-width:760px">One append-only event stream. Every source writes normalised events; nightly jobs roll them into the Blueprint. No event ever triggers a paid model call on its own.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+      <sc-for list="{{ pipe }}" as="p" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C3540F">{{ p.n }}</span><b style="font-size:14px">{{ p.t }}</b><span style="font-size:13px;line-height:1.5;color:#3A3035">{{ p.d }}</span></div></sc-for>
+    </div>
+    <div style="border-radius:18px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07);overflow-x:auto"><div style="min-width:720px;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:12px 20px;font-size:12px;color:#5E5358;border-bottom:1px solid rgba(32,25,29,.07)"><span>Event family</span><span>Examples</span><span>Blueprint use</span></div>
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:12px 20px;border-bottom:1px solid rgba(32,25,29,.05);font-size:13px;line-height:1.5"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500">{{ e.f }}</span><span style="color:#3A3035">{{ e.x }}</span><span style="color:#5E5358">{{ e.u }}</span></div></sc-for>
+    </div></div>
+    <span style="font-size:13px;color:#5E5358;line-height:1.5">Consent: individual-level usage only with the employee consent setting on (Workspace Intelligence step 2); otherwise events are aggregated to department before storage.</span>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">6 · Database (Postgres + row-level security)</h2>
+    <p style="margin:0;font-size:15px;line-height:1.6;color:#3A3035;max-width:760px">One shared database. Every tenant table carries org_id and a single RLS predicate; workspaces are the second layer. Specs and evidence live in JSONB so Studio can evolve without migrations.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
+      <sc-for list="{{ db }}" as="g" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><b style="font-size:14px">{{ g.g }}</b><span style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:#3A3035">{{ g.t }}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:28px">7 · Build order for the back end</h2>
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ steps }}" as="x" hint-placeholder-count="7"><li style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 18px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(32,25,29,.07)"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#C3540F">{{ x.n }}</span><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">{{ x.t }}</b><span style="font-size:13px;line-height:1.5;color:#3A3035">{{ x.d }}</span></span></li></sc-for>
+    </ol>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const r = (a) => a.map(x => x);
+    return {
+      inv: [
+        ['Sign-in & onboarding', 'Email + Google/Microsoft sign-in, magic link, 2FA. Onboarding: departments → workspaces, model choice (hosted or own key), invite team. Three animated agent heads.', 'E1.1 · E2.1–2.2'],
+        ['Dashboard', 'Fluency Index, adoption, efficiency, AI spend tiles; level distribution; people needing attention; date window incl. custom range; sample-data toggle; notifications; workspace switcher.', 'E8.4'],
+        ['Blueprint', 'Overview, processes and import tabs. Circular process map, data-sources card (own simulations, Google/Microsoft sign-in, monthly provider usage files), AI activity map.', 'Phase 3 seed · E9'],
+        ['Reports', 'Simulation list/grid, per-campaign people list with status filters, candidate report (overview, dimensions, evidence, traps, who did the work, integrity), compare up to three, share link, ATS hand-off, override with reason. New: simulation health, fairness check.', 'E7 · E8 · 7.5'],
+        ['Studio', 'Describe / upload / voice; guided clarifying questions; draft builds live (process, modules, trap, curveball, rubric); PII check on files; save draft, setup wizard, try it yourself; drafts gallery.', 'E4.1–4.6, 4.8'],
+        ['Simulations', 'AI Baseline hero with progress, tier filters, 17 missions T01–T17 with level gates, new-simulation wizard (purpose, audience, missions, weights, model, window, visibility, verification). New: bundles.', 'E5 · 5.2–5.6'],
+        ['Candidate run', 'Invite link / code, consent, lobby and briefing, live three-pane mission with agent, curveballs, reconnect, wrap-up and level reveal. Phone layout.', 'E6.1–6.6'],
+        ['People', 'Directory with profiles, workspaces, invitations (team member or candidate, bulk chips), permissions matrix, audit log.', 'E2.2–2.4'],
+        ['Approvals', 'Agent proposals with evidence, approve / reject / edit, comments, open and resolved filters.', 'Human-in-the-loop'],
+        ['Workspace Intelligence', 'Setup guide, employee consent, upload a provider usage export, metrics.', 'Blueprint data'],
+        ['Integrations', 'Catalogue across sign-in, HR, ATS, chat, files, AI tools, learning and developer, with detail panel and test connection. New: API keys, webhooks, delivery log.', 'E10'],
+        ['Models', 'Keys (write-only, last four shown), status, latency, spend vs cap, rotate; model access per workspace. New: benchmark leaderboard and routing export.', 'E3 · E9'],
+        ['Settings', 'Profile & history, my workspaces, security & sessions, organisation (identity, domains, data region, retention, no-training statement, simulation defaults), billing (plan, usage vs limit, overage, invoices), permissions, data export with schedules, notifications, danger zone.', 'E1.2 · E11'],
+        ['Candexa assistant', 'Side panel on every page with page-aware suggestions, asks before changes, guided tour.', 'Cross-cutting']
+      ].map(x => ({ a: x[0], d: x[1], p: x[2] })),
+      todo: [
+        ['Workspace switcher flow', 'How switching scopes data, model keys and budgets; empty workspace state.'],
+        ['Plan & billing upgrade path', '80% / 100% limit banners and blocked-invite state (E1.3), Stripe Customer Portal hand-off, read-only org after cancel (E1.4).'],
+        ['Studio versioning', 'Publish creates an immutable version; diff between versions; campaigns pinned to a version (E4.7).'],
+        ['Practice mode (Phase 2)', 'Employee practice path after Baseline, XP and streaks, retake after 14 days (E5.5).'],
+        ['Candidate accessibility', 'Time extension per candidate and keyboard-only pass on the live mission (E6.7).'],
+        ['People page improvements', 'Already on your list. Bulk actions and baseline validity (6 months) per person.']
+      ].map(x => ({ t: x[0], d: x[1] })),
+      integ: [
+        ['Candexa runs', 'Every simulation, practice and benchmark run logs events, prompts, edits and scores.', 'Fluency, traps, who did the work', '$0', 'Day 1'],
+        ['Google Workspace', 'OAuth sign-in plus Admin SDK Reports API (token and login audit) to see which AI apps people authorise and use.', 'AI tool adoption by person / team', '$0', 'Day 1'],
+        ['Microsoft Entra ID', 'OIDC sign-in. Enterprise-app sign-in logs through Microsoft Graph where the tenant licence allows; else CSV.', 'AI tool adoption', '$0 *', 'Day 1'],
+        ['AI provider usage', 'Admin usage and cost endpoints (OpenAI, Anthropic) read with a read-only admin key, or the monthly CSV export admins already get. Reading usage uses no tokens.', 'Spend, tokens, models per team', '$0', 'Day 7'],
+        ['Customer model keys', 'Vercel AI SDK gateway over Anthropic, OpenAI, Gemini, OpenRouter. Estimate shown before every run, spend cap per workspace.', 'Agent, judging, benchmark', 'Their own key', 'Day 2'],
+        ['ATS: Ashby, Greenhouse', 'Free assessment-partner APIs: they trigger a run; we return score and report URL.', 'Hiring hand-off', '$0', 'Day 30–45'],
+        ['Any other ATS / HRIS', 'Share links, CSV, signed webhooks, REST API; customers wire Zapier or Make themselves.', 'Hand-off', '$0', 'Day 7'],
+        ['Files: Drive, SharePoint, Notion', 'OAuth file picker into Studio, read-only, single files only.', 'Studio sources', '$0', 'Day 30–60'],
+        ['Slack / Teams', 'Incoming webhook per workspace for alerts.', 'Notifications', '$0', 'Day 7'],
+        ['LMS', 'SCORM 1.2 and xAPI package export, open standards.', 'Train phase', '$0', 'Phase 2'],
+        ['Routing tools', 'JSON export of task → model, fallback, evidence for OpenRouter, LiteLLM, Not Diamond.', 'Model efficiency', '$0', 'Day 30']
+      ].map(x => ({ s: x[0], h: x[1], f: x[2], c: x[3], w: x[4] })),
+      pipe: [
+        ['01', 'Ingest', 'Webhooks in, scheduled pulls (nightly, read-only), CSV uploads, run events from the candidate app.'],
+        ['02', 'Normalise', 'Map to one schema: actor, team, tool, model, action, tokens, cost, timestamp, source.'],
+        ['03', 'Store', 'Append-only activity_events, partitioned by month, org_id on every row.'],
+        ['04', 'Roll up', 'Nightly jobs (pg_cron) build per-team, per-process, per-tool aggregates. Plain SQL, no model calls.'],
+        ['05', 'Blueprint', 'Process map, adoption, spend per useful output, fluency movement, routing recommendations.']
+      ].map(x => ({ n: x[0], t: x[1], d: x[2] })),
+      events: [
+        ['run.*', 'started, agent_message, artefact_edit, curveball_fired, trap_caught, paste, tab_away, submitted', 'Fluency and process skill per step'],
+        ['score.*', 'judged (pass A/B), flagged, overridden', 'Trust in scores, reviewer load'],
+        ['identity.*', 'signed_in, app_authorised (e.g. ChatGPT, Claude), app_revoked', 'Which AI tools each team really uses'],
+        ['usage.*', 'daily tokens and cost by model, key, project', 'Spend, cost per useful output'],
+        ['studio.*', 'source_added, draft_generated, published, version_diffed', 'Which processes are mapped'],
+        ['admin.*', 'role_changed, key_rotated, export_created, deleted', 'Audit log']
+      ].map(x => ({ f: x[0], x: x[1], u: x[2] })),
+      db: [
+        ['Tenancy & access', 'orgs · workspaces · users · memberships · invites · audit_log · subscriptions · usage_counters'],
+        ['Models', 'model_connections (encrypted_key, budget) · model_benchmarks · routing_exports'],
+        ['Studio & library', 'sources (pii_flags) · blueprints (process_graph) · simulations · simulation_versions (spec, rubric) · template_catalog · competencies'],
+        ['Runs & scoring', 'campaigns · participants · runs · run_events · scores · score_overrides · reports · participant_baselines · self_id (separate schema)'],
+        ['Listening', 'integrations (oauth tokens, encrypted) · activity_events · daily_rollups · consent_settings'],
+        ['Hand-off', 'api_keys (hashed) · webhooks · webhook_deliveries · exports']
+      ].map(x => ({ g: x[0], t: x[1] })),
+      steps: [
+        ['01', 'Schema, RLS and tenancy tests', 'Supabase project (US), all tables above, one RLS policy per table, automated cross-org test.'],
+        ['02', 'Auth and provisioning', 'Google/Microsoft sign-in, magic link, Stripe Payment Link webhook creates org + default workspace.'],
+        ['03', 'Model gateway', 'Encrypted keys, 1-token validation, metering into usage_counters, spend caps, estimate-before-run.'],
+        ['04', 'Event stream', 'activity_events table, ingest endpoint, run event batching, nightly rollups.'],
+        ['05', 'Free connectors', 'Google Reports API pull, provider usage pull or CSV import, Slack webhook.'],
+        ['06', 'Hand-off', 'REST v1 + OpenAPI, API keys, signed webhooks with retries and delivery log, CSV export.'],
+        ['07', 'Partner ATS', 'Apply to Ashby and Greenhouse on day 1; build their assessment endpoints once approved.']
+      ].map(x => ({ n: x[0], t: x[1], d: x[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

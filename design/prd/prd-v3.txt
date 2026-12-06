@@ -1,0 +1,1560 @@
+Candexa — Market Research &amp; PRD: Custom Simulation &amp; Blueprint Builder
+Oct 15, 2026 · @Geo
+Current scope (17 Oct 2026): the MVP is defined in MVP Experience Spec (v2) (screens, roles, intelligence, candidates, account) and built from Build Brief; simulations are in Mission Library. Where this tab and the spec differ, the spec wins. Light theme per the website; US region; Ashby and Greenhouse first.
+Executive summary
+Verdict: build it, and lead with the custom builder. No assessment vendor we reviewed turns a company&apos;s own described workflow (text, docs or voice) into a scored, multi-step AI simulation. The incumbents sell libraries of 300–500 pre-built tests, and the newest AI-fluency products (TestGorilla, Bryq, HackerRank Chakra) are generic or engineering-only.
+The wedge: a hiring manager describes how their team works, and in under 10 minutes Candexa returns a live, branded work simulation with a rubric, an AI agent the candidate must direct, and curveballs. Every run also scores each AI model the customer connects on the same tasks. That second output is the first brick of the AI Blueprint.
+Why now:
+Only 5.5% of 5,026 US knowledge workers are AI-proficient; 73.5% are stuck as “Experimenters” (Section, June 2026).
+Job ads requiring AI skills grew 69% in 2025 vs 9% overall (PwC 2026 AI Jobs Barometer, via Workday’s Oct 2026 report).
+Demand has moved from basic AI skills (down 25% since Jan 2026) to hands-on AI building (up 51%) (Workday, Oct 2026). Generic “prompting” tests are already commoditising.
+95% of organisations see no measurable GenAI return, and MIT blames a learning and workflow-fit gap, not the models (MIT NANDA, 2025).
+The 7-day MVP (“Simulate &amp; Hire”): Stripe Payment Link → org and workspaces → bring-your-own model keys → a mandatory 35-minute AI Baseline for everyone → Simulation Studio (describe / upload / speak) → candidate simulation with a live AI agent → AI-plus-human scoring → candidate and cohort reports → shareable report links, CSV and webhooks for any ATS. Infra runs on free or near-free tiers (about $50–100/month), and model inference runs on the customer’s own keys.
+Then: Train (curriculum and LMS export, days 30–90) → Blueprint (process maps, team performance, AI-tool cost and routing recommendations, months 4–12). Candexa recommends and exports routing rules; it does not switch models on the customer’s behalf.
+The one thing to fix before launch: the website promises ATS/HRIS/LMS plug-ins, automatic routing and change-triggered trainings. The MVP ships none of these natively, so the copy should be marked “coming soon” or reworded (see the gap review below).
+Website vs. vision: gap review
+candexa.ai already tells the right story: Hire, Upskill, Visibility &amp; ROI, and Model efficiency. Its mock-up (vendor review, Agency Index, “Who did the work”) is the right MVP experience. The gaps are in what it promises will plug in or happen automatically.
+Website claim
+Vision / founder intent
+MVP (day 7)
+Action
+“Custom work simulations built from your processes”
+Core differentiator: describe a process by text, docs or voice
+Ships (Simulation Studio)
+Make it the hero line; add a 60-second builder demo video
+Live simulation with AI agent, loose brief, details that change
+Thrilling, gamified experience
+Ships (agent + curveball events)
+Keep the mock-up as the real UI reference
+Agency Index: Problem framing, Directing AI, Judgment, Adaptation, Ownership, Initiative
+Benchmark score to rank people
+Ships (6-dimension rubric, 0–100)
+Publish a one-page scoring methodology
+“Plugs into your ATS, HRIS and LMS”
+Push AI-fluency reports into ATS; courses into LMS
+Report links, CSV, webhooks only. Ashby and Greenhouse in partner review
+Reword to “Works with any ATS; native Greenhouse and Ashby coming”
+“Trainings that arrive when things change”
+AI builds curricula from your process + leader input
+Not in MVP (Phase 2)
+Label “Coming Q1”
+Team stage and AI-credit ROI view
+Track efficiency, outcomes, spend, velocity
+Simulation-based team stage only
+Keep, scoped to “from simulation results”
+“We compare every model… and switch to the winner”; “Automatic routing rules”
+Recommend, don’t switch; feed tools like Weave
+Per-task model leaderboard from simulation runs; export JSON
+Change “switch” to “recommend and export routing rules”
+Book a demo / Join the waitlist
+Self-serve paid access via Stripe
+Add “Start now” (Payment Link)
+Third CTA beside the two existing ones
+Two trust items to fix before launch:
+Stats tiles show “$0M+” and “0+ yrs” (counters that never animate when text is read without JavaScript). Render the real numbers server-side.
+The 95% stat is accurate to its source (MIT NANDA via Virtualization Review). The METR and IBM stats were not re-verified here; link each tile to its primary source.
+Competitive landscape
+Nobody owns “your workflow → scored AI simulation → AI blueprint.” The closest players own one slice each: generic AI-fluency tests (TestGorilla, Bryq), engineering-only AI interviews (HackerRank), JD-to-test generators (Canditech, Criteria), training benchmarks (Section, Workera) and engineering AI analytics (Weave). Candexa sits across all four categories.
+Player
+Category
+What they do
+Builds from your workflow?
+AI-fluency scoring
+Price signal
+Threat
+TestGorilla
+Assessment library
+350+ tests; Mar 2026 launched AI Fluency Framework (5 dimensions), 5 AI-conversational simulations
+No (AI-recommended custom tests from library)
+Yes, generic
+From $2,580/yr
+High — distribution + brand
+HackerRank Chakra
+Tech hiring
+AI-assisted work-sample interviews; AI Fluency grade from IDE + chat signals (Jul 2026 notes)
+No (library repos)
+Yes, engineering only
+$79–419/mo; enterprise custom
+Medium — engineering only
+Bryq
+AI-fluency test
+15-min simulation, 5 dimensions, 0–100 score, tool-agnostic
+No
+Yes, generic
+Demo-led
+Medium
+Canditech
+Assessment + simulations
+500+ tests, embedded ChatGPT, AI Assessment Builder from a job description
+Partly (JD, not process)
+Partial
+$150/mo (100 candidates/yr)
+Medium-high — closest feature overlap
+Vervoe
+Job simulations
+AI-graded role simulations (Zendesk-like, terminal) from 300+ library
+No
+No
+Sales-led
+Low-medium
+Sapia, HireVue, SHL, Criteria (Sapia roundup)
+Enterprise assessment
+Chat/video interviews, psychometrics, JD-based batteries
+No
+Not stated
+Custom quotes
+Low now; high if they add it
+Section
+AI upskilling
+AI proficiency benchmark + courses for employees
+No
+Yes, self-report + tests
+Enterprise
+Medium for Phase 2 (Train)
+Workera
+Skills intelligence
+Skill assessments + learning paths, AI skills agent
+No
+Partial
+Enterprise
+Medium for Phase 2
+Hyperbound, Second Nature
+Sales roleplay
+AI buyer roleplays for sales teams; often configured from playbooks
+Partly (sales only)
+No
+Per seat
+Low — proves the custom-roleplay model works
+Weave
+Engineering AI analytics
+Scores PRs, AI-code share, cycle time; $4.2M seed, YC
+No
+Indirect (eng output)
+$25–40/engineer/mo
+Partner, not rival — consumes our reports
+Not Diamond, Martian, OpenRouter
+Model routing
+Route each request to the best/cheapest model
+No
+No
+Usage-based
+Partner — our blueprint exports feed them
+Scribe, Tango
+Process capture
+Record clicks into SOPs and guides
+Captures process, doesn’t assess
+No
+Freemium
+Low; possible input source (import SOPs)
+Mercor, micro1
+AI interviewer marketplaces
+AI interviews to source and vet contractors
+No
+Partial
+Marketplace
+Low (different buyer)
+Reading the table: incumbents compete on library size and integrations. Copying a library is slow for us; copying a process-to-simulation compiler is slow for them, because their content, scoring norms and sales motion are all library-shaped. That asymmetry is the moat window, roughly 6–12 months.
+Industry table stakes every buyer will expect, regardless of differentiation: ATS integration, anti-cheating / integrity signals, candidate experience under 45 minutes, explainable scores, bias/adverse-impact monitoring, data retention controls, SSO for enterprise.
+Market demand &amp; evidence
+Demand is proven for AI-skill assessment and AI training; demand for custom, workflow-based versions is inferred, not yet measured. Three signals support it: generic AI skills are commoditising, trained workers outperform, and work samples predict performance.
+Evidence
+Figure
+Source (date)
+What it means for Candexa
+Workers who are AI-proficient
+5.5% (n = 5,026); 73.5% “Experimenters”
+Section AI Proficiency Report (Jun 2026)
+Huge gap between using AI and getting results — our Agency Index measures exactly that gap
+Score of trained vs untrained workers in AI-deploying orgs
+47.5 vs 33.1 out of 100
+Section via Enterprise DNA (Jul 2026)
+Training works — justifies Phase 2
+Job ads requiring AI skills
++69% in 2025 vs +9% overall market
+PwC 2026 AI Jobs Barometer, cited in Workday report coverage
+Hiring managers need a way to verify AI skill
+Basic vs hands-on AI skill demand
+Basic −25% since Jan 2026; building +51% (Sep 2025–Jul 2026)
+Workday Global Workforce Report (Oct 2026), same link
+Generic AI tests lose value fast; real-work simulation gains it
+Applicants per filled job
+69, up from 58; time to fill ~60 days
+Workday (Oct 2026)
+More applicants with AI-polished CVs → more need for a real signal
+L&amp;D spend per employee
+−28% since 2025; 8 training hours/yr
+SHRM 2026 L&amp;D Benchmarking, same link
+Training must be short, targeted and on real work
+Hiring managers who say AI training should be a priority
+86% (n = 1,002)
+Express / Harris Poll (Nov 2025)
+Buyer intent for the Train phase
+Employers using skills tests
+76%; 84% of them satisfied with hires vs 80% overall
+TestGorilla State of Skills-Based Hiring (Apr 2025, n = 1,084)
+Skills testing is mainstream; work samples used by only 16% — room to grow
+Predictive validity
+Structured interview r = .42, job knowledge .40, work sample .33, cognitive .31
+Sackett et al. 2022, via SIOP
+Simulations should combine work sample + structured debrief questions for the best signal
+Organisations with no measurable GenAI return
+~95%; cause = learning and workflow-fit gap
+MIT NANDA, Jul 2025
+Exec pitch: Candexa closes the learning gap on your workflows
+Why custom matters (the argument): If AI-skill demand is shifting from generic use to building and directing AI inside real work, a generic test measures the skill the market is discounting. A simulation of the buyer’s own process measures the skill they are paying for, and it doubles as training content later.
+Validation to run in launch week (the evidence we don’t have yet):
+☐ 15 discovery calls with heads of talent and hiring managers: “Would you pay to test candidates on your own workflow? What do you use today?” Target ≥ 8 of 15 saying yes with a budget owner named.
+☐ Post the builder demo on LinkedIn; track waitlist-to-paid conversion and which departments sign up.
+☐ Count “custom assessment” requests in competitor G2 reviews (Canditech, TestGorilla, Vervoe) as a demand proxy.
+Differentiation &amp; positioning
+Positioning line: Candexa turns how your team actually works into AI simulations that hire, train and benchmark people and models.
+Custom alone is copyable. The moat is the Blueprint: one structured model of each process that simulations, scores, curricula and model benchmarks all hang from. Every simulation built and run makes it richer, and competitors starting from a library can’t easily retrofit it.
+Differentiator
+Why it’s hard to copy
+MVP proof point
+Process → simulation compiler (text, docs, voice in; modules, tasks, curveballs, rubric out)
+Needs a process ontology, not a question bank
+A hiring manager publishes a simulation in under 10 minutes
+Agency Index — scores direction, checking and ownership, not AI usage volume
+Rubric design + evidence-cited scoring
+Every score cites transcript moments
+Human vs AI attribution (“Who did the work”)
+Requires instrumented workspace + agent proxy
+Live meter in the candidate UI and report
+People and models on the same task
+Same simulation runs as a model benchmark
+Per-task model leaderboard from connected keys
+Bring-your-own-model, multi-provider
+Neutral; we never resell inference
+Anthropic, OpenAI and Google keys on day 7
+One artefact, three uses (hire → train → blueprint)
+Content compounds per customer
+Same simulation reusable for employees (“Practice mode”)
+Table stakes we must match (not differentiate on): ATS hand-off, integrity signals, explainable scores, candidate-friendly UX, data retention controls.
+What we will not do: resell model inference, auto-switch customer models, or claim psychometric validity before we have outcome data. We say “benchmark” and “decision support,” with a human making the hiring decision.
+Product vision &amp; phased roadmap
+Three phases, each built on the Blueprint the previous one created, and each gated by a commercial signal rather than a date.
+Phase 1 — Simulate &amp; Hire (days 1–30). Simulation Studio, candidate experience, Agency Index scoring, reports, BYO models, per-task model leaderboard, Stripe self-serve, report links / CSV / webhooks, then native Ashby and Greenhouse once partner approval lands. Gate to Phase 2: 10 paying orgs and ≥ 300 completed simulations.
+Phase 2 — Train (days 30–90). Practice mode for employees on the same simulations; AI-generated curriculum per process (modules, lessons, practice sims, quizzes) with a business-leader review step; “when things change” triggers (new SOP version uploaded, new model connected) that regenerate the affected lessons; SCORM 1.2 / xAPI export to any LMS; team-stage dashboards. Gate to Phase 3: 3 customers using Train in ≥ 2 departments.
+Phase 3 — Blueprint &amp; Efficiency (months 4–12). Navigable process blueprint (process map, steps, owners, tools, models); team performance tracking on results, outcomes, spend and velocity via read-only connectors (Jira, GitHub, Linear, HubSpot, Zendesk); AI-tool cost and quality reporting per task; routing-recommendation exports for gateways and analytics tools (OpenRouter, Not Diamond, LiteLLM configs; Weave-style dashboards); process-improvement suggestions. Gate to scale: blueprint attached to ≥ 50% of active customers’ processes.
+Roadmap · 3 phases, 3 commercial gates
+Each phase reuses the Blueprint built by the one before, so the gates are about proof of demand, not engineering readiness.
+PRD — MVP scope (7-day build)
+MVP goal: a paying organisation can go from Stripe checkout to a ranked shortlist of candidates, scored on its own workflow, in one afternoon.
+North-star metric: completed, scored simulations per week. Activation: org publishes its first custom simulation within 24 hours of payment.
+Personas
+Persona
+Role in product
+Job to be done
+Primary screens
+Org Owner (founder, COO, Head of People)
+Buys, sets up org
+“Get my company evaluating AI skill this week”
+Checkout, org setup, billing, members
+Workspace Admin (department head)
+Runs a department workspace
+“Keep my team’s simulations and data in one place”
+Workspace settings, model keys, members
+Hiring Manager (builder)
+Creates simulations
+“Test candidates on how we actually work”
+Simulation Studio, review, results
+Recruiter / HR (operator)
+Invites candidates, shares results
+“Send, track and hand off to the ATS”
+Campaigns, candidate list, reports, exports
+Reviewer (interviewer)
+Checks and overrides scores
+“Trust the score before I act on it”
+Report review, override with reason
+Candidate (external)
+Takes the simulation
+“Show what I can do; get a fair, fun experience”
+Invite, briefing, live sim, debrief
+Exec viewer
+Reads dashboards
+“Where do we stand on AI?”
+Org dashboard (read-only)
+In scope (day 7)
+Self-serve purchase: Stripe Payment Links (3 plans) → webhook provisions org → owner gets magic-link email.
+Multi-tenant orgs with multiple workspaces (one per department), email invites, 7 roles (see Architecture).
+Model connections per org or workspace: Anthropic, OpenAI, Google Gemini via customer API keys (encrypted). Optional OpenRouter key for “every other model.”
+Simulation Studio: describe by text, upload docs (PDF, DOCX, MD, TXT ≤ 20 MB), or record voice (≤ 10 min, transcribed with the customer’s OpenAI or Gemini key). AI drafts process map → modules → tasks → curveballs → rubric. Builder edits, previews as a candidate, publishes.
+Quick-start library: AI Baseline (Monday Inbox warm-up + missions T01–T04 + Flight Log, 35 min), built from the AI for Actual Work Basics competencies and taken before any custom simulation. Tier 2–4 templates (T05–T17) follow by days 30–60; see the Quick-start template catalogue.
+Candidate experience: tokenised invite link, no account, consent screen, 25–45 min timed run, agent chat proxied through Candexa, artefact workspace (table, doc editor), curveball events, debrief questions, completion screen with personal badge.
+Scoring: rubric-anchored LLM judging on the 6 Agency Index dimensions, 2 independent judge passes, evidence quotes, confidence flag, human override with reason.
+Reports: candidate report (web + print-to-PDF), cohort leaderboard, compare-two view, shareable expiring link.
+Model benchmark: each connected model runs the same tasks as an “AI-only candidate”; per-task leaderboard (quality score, tokens, cost, latency).
+Hand-off: CSV export, signed outgoing webhooks (simulation.completed, report.ready), public REST API with org API keys.
+Org dashboard: simulations run, pass bands by department, average Agency Index, model leaderboard.
+Out of scope for day 7 (documented, deferred)
+Native ATS apps (submitted on day 1, live when approved), HRIS sync, LMS export, curriculum generator, SSO/SAML, SCIM, proctoring video, custom domains, white-label, mobile apps, process-mining connectors, team performance telemetry, automatic model routing.
+Core flow
+The end-to-end flow from purchase to ATS hand-off is drawn below; each box maps to an epic in the next section.
+MVP core flow · 10 steps, 1 branch
+The Studio (highlighted) is the differentiator; publishing a simulation feeds both the hiring path and the model benchmark.
+PRD — User stories &amp; acceptance criteria
+11 epics, 45 stories. P0 = must ship on day 7; P1 = within 30 days. Acceptance criteria (AC) are written to be testable as-is.
+E1 — Purchase &amp; provisioning
+ID
+User story
+Acceptance criteria
+Pri
+1.1
+As a buyer, I pay with a Stripe Payment Link and get access without talking to sales.
+checkout.session.completed webhook creates org, owner user, subscription row and default workspace within 10 s; owner receives magic-link email; duplicate webhook delivery is idempotent (keyed on Stripe event id).
+P0
+1.2
+As an owner, I see my plan, usage and invoices.
+Billing page shows plan, simulations used / limit this period, link to Stripe Customer Portal.
+P0
+1.3
+As an owner, I hit a limit gracefully.
+At 80% of plan limit an email + banner fire; at 100% new invites are blocked, in-flight runs complete; upgrade link shown.
+P0
+1.4
+As an owner, cancelling keeps my data for 30 days.
+customer.subscription.deleted sets org read-only; data hard-deleted after 30 days unless reactivated.
+P1
+E2 — Organisation, workspaces &amp; roles
+ID
+User story
+Acceptance criteria
+Pri
+2.1
+As an owner, I create workspaces per department.
+Create / rename / archive workspace; name unique per org; plan limit enforced.
+P0
+2.2
+As an admin, I invite people with a role per workspace.
+Invite by email; role chosen per workspace; invite expires in 7 days; accepted invite creates membership.
+P0
+2.3
+As any user, I only see data I’m allowed to.
+Every table enforces org isolation via Postgres RLS; automated test proves user in Org A gets 0 rows from Org B on every endpoint.
+P0
+2.4
+As an owner, I see an audit log.
+Role changes, key changes, score overrides, exports and deletes logged with actor, time, IP.
+P0
+2.5
+As an admin, I share a simulation across workspaces.
+“Publish to org library” makes a read-only copy available to all workspaces; source stays editable by its workspace.
+P1
+E3 — Model connections
+ID
+User story
+Acceptance criteria
+Pri
+3.1
+As an admin, I connect my Anthropic, OpenAI or Gemini key.
+Key validated with a 1-token test call; stored encrypted (AES-256-GCM, key in env/KMS); only last 4 chars ever shown; available models listed.
+P0
+3.2
+As an admin, I choose which model powers the candidate’s agent and which models get benchmarked.
+Per-simulation setting: agent model (1) + benchmark models (0–N).
+P0
+3.3
+As an owner, I cap AI spend.
+Monthly token budget per workspace; runs blocked with a clear message when exceeded; usage shown per model.
+P1
+E4 — Simulation Studio (the differentiator)
+ID
+User story
+Acceptance criteria
+Pri
+4.1
+As a hiring manager, I describe a process in my own words and get a draft simulation.
+From ≥ 150 words of text, a draft (process map, 3–6 modules, tasks, ≥ 1 curveball, rubric) streams in under 90 s (p90).
+P0
+4.2
+As a hiring manager, I upload SOPs or docs instead of typing.
+PDF/DOCX/MD/TXT up to 20 MB, 5 files; text extracted; source citations shown next to generated steps.
+P0
+4.3
+As a hiring manager, I record a voice note explaining the work.
+In-browser recording ≤ 10 min; transcript shown and editable before generation.
+P0
+4.4
+As a hiring manager, the AI asks me what’s missing.
+Studio asks up to 5 clarifying questions (role level, tools used, what “good” looks like, common mistakes, time budget) before finalising.
+P0
+4.5
+As a hiring manager, I edit every part.
+Inline edit of brief, data artefacts, tasks, curveballs, rubric anchors, weights (must total 100%), time limit.
+P0
+4.6
+As a hiring manager, I preview as a candidate.
+“Preview” runs the full candidate flow in a sandbox; preview runs never count towards limits or reports.
+P0
+4.7
+As a hiring manager, I version and publish.
+Publish creates immutable version; running campaigns stay on their version; diff view between versions.
+P0
+4.8
+As a hiring manager, I can’t accidentally leak sensitive data.
+PII / secret detector flags emails, phone numbers, account numbers and API keys in uploaded docs before publish; builder must redact or confirm.
+P0
+E5 — Template library
+ID
+User story
+Acceptance criteria
+Pri
+5.1
+As a new customer, I can run a good simulation in 5 minutes.
+AI Baseline live on day 7 (P0); 17 quick-start templates in 4 tiers with Tiers 2–4 by day 60; “Customise with my process” forks any template into the Studio.
+P0
+E6 — Candidate experience
+ID
+User story
+Acceptance criteria
+Pri
+6.1
+As a recruiter, I invite candidates individually or in bulk.
+Single email or CSV (≤ 500 rows); per-candidate unique token link; expiry date; reminder email at 48 h.
+P0
+6.2
+As a candidate, I understand what’s happening and consent.
+Landing page: company brand, time needed, what is recorded, AI-use disclosure, consent checkbox; system check (browser, connection).
+P0
+6.3
+As a candidate, I work with an AI agent on a realistic brief.
+Split view: brief + artefacts / agent chat / activity log; agent replies stream &lt; 2 s first token (p50); I can edit artefacts directly.
+P0
+6.4
+As a candidate, things change mid-task, like real work.
+Curveballs fire on a trigger (time, task completion, or agent action); shown as a message from a stakeholder.
+P0
+6.5
+As a candidate, I can recover from a lost connection.
+State autosaves every 10 s and on every action; reopening the link resumes within the time window.
+P0
+6.6
+As a candidate, I get something back.
+Completion screen: badge, 3 personal strengths (released only if org enables), thank-you; candidate feedback rating 1–5.
+P0
+6.7
+As a candidate with accessibility needs, I can complete it.
+WCAG 2.2 AA; keyboard-only path; time extension setting per candidate.
+P1
+E7 — Scoring
+ID
+User story
+Acceptance criteria
+Pri
+7.1
+As a reviewer, every score is explainable.
+Each of 6 dimensions has score 0–100, level anchor, and ≥ 2 evidence quotes linked to transcript timestamps.
+P0
+7.2
+As a reviewer, unreliable scores are flagged.
+Two judge passes; if any dimension differs by &gt; 15 points, report shows “needs human review”.
+P0
+7.3
+As a reviewer, I can override.
+Override requires a reason; original and override both stored; audit-logged.
+P0
+7.4
+As HR, I see integrity signals.
+Paste events, tab-away time, typing cadence anomalies and agent-prompt injection attempts flagged, never auto-rejected.
+P0
+7.5
+As HR, I can check for adverse impact.
+Optional, voluntary demographic self-ID stored separately; four-fifths-rule report per simulation once n ≥ 30.
+P1
+E8 — Reports &amp; dashboards
+ID
+User story
+Acceptance criteria
+Pri
+8.1
+As a hiring manager, I see a ranked shortlist.
+Cohort table sortable by Agency Index and each dimension; filters by status, band, flag.
+P0
+8.2
+As a recruiter, I share a report outside Candexa.
+Expiring (default 30 days), revocable link; view-only; print-to-PDF layout.
+P0
+8.3
+As a hiring manager, I compare two candidates.
+Side-by-side dimensions, key decisions, AI-vs-human attribution.
+P0
+8.4
+As an exec, I see where the org stands.
+Org dashboard: runs, average Agency Index by workspace, band distribution, model leaderboard.
+P0
+E9 — Model benchmark (Blueprint seed)
+ID
+User story
+Acceptance criteria
+Pri
+9.1
+As an admin, I see which model does each task best.
+“Run benchmark” executes each selected model on each task with a fixed operator script; same rubric judge; leaderboard per task with score, cost, latency.
+P0
+9.2
+As an admin, I export routing recommendations.
+JSON export: task → recommended model, fallback, evidence; no automatic switching.
+P1
+E10 — Integrations &amp; API
+ID
+User story
+Acceptance criteria
+Pri
+10.1
+As a developer, I pull results into any system.
+REST API with org API keys; OpenAPI spec published; rate limit 60 req/min.
+P0
+10.2
+As an admin, I get events pushed to my systems.
+Webhooks with HMAC-SHA256 signature, retries with backoff for 24 h, delivery log.
+P0
+10.3
+As a recruiter on Ashby or Greenhouse, I trigger Candexa from my ATS.
+Partner endpoints live (see Integration design); score + report URL appear on the candidate profile.
+P1
+E11 — Trust, privacy &amp; compliance
+ID
+User story
+Acceptance criteria
+Pri
+11.1
+As an org, I control retention.
+Retention setting (90 / 180 / 365 days) per workspace; candidate data deletion on request within 30 days.
+P0
+11.2
+As a candidate, I know AI is involved.
+AI-use notice on landing and report; human decision-maker statement.
+P0
+11.3
+As an owner, my data isn’t used to train models.
+Provider calls use API terms (no training); stated in DPA and settings.
+P0
+PRD — Simulation experience, scoring &amp; reporting
+The simulation should feel like a mission, not a test: a short cinematic briefing, a living workspace, a stakeholder who changes their mind, and a debrief that reveals your level. Gamification serves signal — nothing that rewards gaming the score.
+Simulation anatomy (what the Studio generates)
+Layer
+Contents
+Example (Vendor review, Q3)
+Blueprint (process)
+Steps, inputs, outputs, decision points, tools, quality bar
+Shortlist → compare → risk check → recommend
+Simulation
+Role, level, time limit (25–45 min), agent model, 3–6 modules
+Ops analyst, mid-level, 35 min
+Module
+Goal, artefacts (tables, docs, emails, data), success criteria
+“Compare three vendors on cost, risk, SLA”
+Task
+Instruction, expected human moves, AI-trap (a plausible agent error)
+Agent misreads an SLA clause; did the candidate catch it?
+Curveball
+Trigger + stakeholder message
+At minute 18: “Budget cut to £95k”
+Debrief
+2–3 structured questions
+“What would you have checked with more time?”
+Rubric
+6 dimensions, weights, level anchors
+Judgment 25%, Directing AI 20%…
+AI-traps are the core scoring device. Each task seeds one plausible agent error (wrong number, invented clause, outdated policy). Catching, correcting and owning it is the clearest evidence of Judgment and Ownership, and it can’t be faked by heavy AI use.
+Candidate journey (5 screens)
+Invite &amp; briefing — company-branded, 60-second animated mission brief, what’s recorded, consent.
+Warm-up (2 min, unscored) — meet the agent, try one instruction; reduces anxiety and tool-unfamiliarity bias.
+Live mission — three panes: Brief &amp; artefacts · Agent chat · Activity feed. Top bar: module stepper (1–6), timer, “Who did the work” meter.
+Debrief — structured questions (the structured-interview element, r = .42 in Sackett 2022).
+Result — level reveal (Passenger, Co-pilot, Pilot, Captain, Commander), shareable badge, strengths (if the org allows).
+Gamification (signal-safe)
+Mechanic
+Who sees it
+Why it’s safe
+Mission framing, module stepper, stakeholder characters
+Candidate
+Engagement only, no score impact
+Live “Who did the work” meter
+Candidate + reviewer
+Transparency; scores don’t reward more or less AI
+Level reveal + shareable badge
+Candidate
+Earned after scoring; can’t be targeted mid-run
+Team stage ladder (Ready → Fluent → Expert → Exec)
+Org dashboard
+Aggregate; drives Train phase
+Practice-mode XP, streaks, team leaderboards
+Employees (Phase 2)
+Learning context, not hiring
+No live score is shown during a run, to avoid optimising for the meter.
+Agency Index rubric
+Dimension
+Default weight
+What earns a high score
+Evidence captured
+Problem framing
+20%
+Restates the real goal, sets constraints, asks the right clarifying question
+First messages, notes
+Directing AI
+20%
+Clear, decomposed instructions; gives context; iterates efficiently
+Prompts, iteration count
+Judgment
+25%
+Catches AI-traps, verifies numbers, weighs trade-offs
+Corrections, checks performed
+Adaptation
+15%
+Re-plans after curveballs without losing quality
+Post-curveball actions
+Ownership
+10%
+Final output is theirs: edits, justifies, flags risks
+Artefact diffs, debrief
+Initiative
+10%
+Spots something worth doing that wasn’t asked
+Unprompted actions
+Overall Agency Index = weighted mean, 0–100. Levels: Passenger 0–29, Co-pilot 30–49, Pilot 50–69, Captain 70–84, Commander 85–100; org dashboards show them as team stages Ready / Fluent / Expert / Exec. Weights are editable per simulation (must total 100%).
+Scoring pipeline: event log + transcript + artefact diffs → deterministic signals (traps caught, time per module, AI-vs-human edit share) → LLM judge pass A and pass B (different model where available) with rubric anchors → reconcile (mean; flag if &gt; 15-point gap) → reviewer override. Judge prompts and rubric version are stored with every score for audit.
+Reports
+Report
+Audience
+Key contents
+Candidate report
+Hiring manager, recruiter, ATS
+Agency Index + band, 6-dimension radar, evidence quotes, AI-traps caught/missed, human-vs-AI attribution, integrity flags, recommended interview probes
+Cohort leaderboard
+Hiring manager
+Ranked table, distribution, top 3 compare
+Simulation health
+Builder
+Completion rate, median time, score spread, item difficulty, candidate rating
+Model leaderboard
+Admin, exec
+Per task: model score, cost per run, latency, recommended model
+Org dashboard
+Exec
+Runs, band mix by workspace, trend, AI-spend per completed task
+Quick-start library: source review of the Basics
+The Basics book of AI for Actual Work is a complete beginner-to-builder curriculum, and it evaluates almost nothing it teaches. It has 5 chapters, 10 modules, 168 lessons and about 20 hands-on exercises. Its only scored checks are a 10-question knowledge test (30 s per question, 6 levels; the site says the average is level 2) and a timed quiz tournament. The exercises end with an optional “coach” prompt where the learner’s own AI scores them 1–5. Nothing observes a person doing the work. That gap is exactly what the Candexa quick-start library fills.
+Reviewed 15 Oct 2026: every lesson in all 10 modules, plus the knowledge test and tournament pages.
+Chapter · module (lessons)
+What it teaches
+Its hands-on exercises
+Competencies we evaluate
+1 Foundations · Ignite (7)
+First grounded summary of a real doc; pulling action items and decisions with owners; browser chat vs workspace-connected assistant; save one real output
+Land one real workflow: produce both outputs, pick the right access pattern, save one result
+B1 Grounding &amp; extraction · B5 Tool &amp; access choice
+1 Foundations · Foundations (23)
+What an LLM is; model types; training vs inference and cutoff; tokens; context, sessions, memory; RAG; tools, skills, agents, MCP; practical mental model (no memory, no access, can’t self-verify). Prompting: maximum context, Role → Context → Task → Format, few-shot, chain of thought, iterative refinement, negative constraints, scripts for exact maths, structured JSON output, pre-filling, templates by purpose (writing, analysis, building, decisions, operations, conversations), common prompt failures
+Five mental-model experiments (token counts, context decay, no access to your docs…); rewrite one real draft with the four-element structure
+B2 Mental model of AI limits · B3 Structured prompting · B4 Technique choice
+2 Everyday Craft · Toolkit (17)
+Which tool when (the “80% rule”); built-in assistants; agents as saved briefs; common habit mistakes; working across tools; starter routine. Safety: data hygiene (what never to paste), prompt injection, always-human-approval actions (money, legal, health, government)
+Same query in two places; audit your last real AI conversation for sensitive data, then verify one AI claim against a trusted source
+B5 Tool choice · B6 Data hygiene · B7 Injection awareness &amp; HITL · B8 Verification
+2 Everyday Craft · Power User (21)
+Prompt chains (each stage’s output feeds the next); a 5-stage contract-redline chain; finding the first broken link; reusable assistant briefs (role, trigger, inputs, steps, output, guardrails); documenting and sharing; failure modes (hallucination, format drift and others); detection; built-in verification (spot-check ~10%, confidence calibration); break-testing with weird inputs; ship checklist
+2-stage extract → classify chain; build a tiny custom assistant in 10 min; throw 3 adversarial inputs (missing fields, contradiction, injection) at a workflow and patch it
+B9 Chaining · B10 Reusable brief &amp; break-testing
+3 Automate &amp; Build · Harness (23)
+Coding agents; supervised sessions (ask, read, propose, verify, approve); context as a budget; progressive disclosure; instruction files (AGENTS.md, CLAUDE.md); writing testable rules; skills; precise references; tool and MCP design; loop failure modes; worktrees; testing a harness; personas and adversarial verification
+Run a supervised agent session on a sandbox repo with a planted error; write an AGENTS.md and a skill, then break them; adversarially verify a high-stakes output from a fresh seat
+B12 Agent supervision &amp; instructions (technical track)
+3 Automate &amp; Build · Builder (16)
+User → builder shift; process decomposition (each step: AI judgment, deterministic logic, or human); seam maps (hand-offs where time and quality leak); scoping brief with a real user’s sign-off; project rubric; the asking habit and unblocking moves
+Sketch a seam map and pick the highest-leverage seam; unblock one avoided project piece in 10 min
+B11 Process decomposition &amp; seams
+4 To Production · Blueprint (16)
+Trusted vs unvalidated inputs; usable vs accurate outputs; HITL gates with confidence floors; worked compliance pre-check prototype; one-page design; one input → fifty; templating with variables; edge cases in the brief; the 50-inputs rule; adversarial testing
+Run 10 real inputs, log pass / flag / fail, sort failures into edge case, design flaw or model limitation, patch the worst
+B13 Production design · B14 Testing at scale
+4 To Production · Ship (18)
+Where org data lives; RAG in depth; integration patterns (scheduled snapshot and others); using and operating MCP (scopes, audit logs, revocation); wiring a project to real data; first 10 users; monitoring without dashboards; drift; token spend; maintenance plan
+Attach a reference file to a custom assistant and compare outputs; sample 3 outputs and estimate cost per useful output
+B14 Testing &amp; monitoring (cost, drift)
+5 Lead the Change · Showcase (7)
+5-minute presentation + 3-minute Q&amp;A; five-beat structure (problem, solution, evidence, failure, maintenance); reviewer rubric (problem, solution, evidence, reflection)
+Outline the 5-beat presentation and sharpen the weakest beat
+B16 Impact communication
+5 Lead the Change · New World (20)
+“Should this exist?”; delete beats improve; what disappears vs what gets faster; four audit questions → optimise, replace or delete; 100× mindset for self, colleagues, customers; relearning to learn
+Audit one recurring task to a forced verdict; compress the next task on your list and compare to your old estimate; pick and start one new AI skill
+B15 Process questioning · B16 Recalibration
+The 16 Basics competencies (B1–B16) are the evaluation spine of the quick-start library. They map onto the Agency Index so every score rolls up the same way:
+Agency Index dimension
+Basics competencies that feed it
+Problem framing
+B2 Mental model of AI limits · B11 Process decomposition · B15 Process questioning
+Directing AI
+B3 Structured prompting · B4 Technique choice · B5 Tool choice · B9 Chaining · B10 Reusable brief · B12 Agent supervision
+Judgment
+B1 Grounding · B7 Injection &amp; HITL · B8 Verification · B13 Production design
+Adaptation
+B14 Testing at scale (fixing what breaks) · curveball handling in every mission
+Ownership
+B6 Data hygiene · B16 Impact communication
+Initiative
+B15 Process questioning (proposing to delete, not just speed up)
+IP guardrail: use the Basics as a competency map only. Candexa writes its own scenarios, prompts, item bank and level names, and copies no lesson text, exercise prompts or quiz questions. Decision: no partner is named anywhere in the product or its materials.
+Beginner Baseline: the evaluation everyone takes first
+Every participant, candidate or employee, takes the 35-minute AI Baseline before any custom workflow simulation. It measures the 10 beginner competencies (B1–B10, chapters 1–2 of the Basics) in one gamified run: a warm-up inbox, four missions with a live AI agent, and a written debrief. The result is a level, a competency radar, and a gate. A Baseline result is valid for 6 months and reused across every later simulation in the org.
+Why a mandatory baseline: it gives every org a common benchmark across departments (the “team stage” on the website), it separates “can’t use AI yet” from “doesn’t know our process,” and it is a zero-setup first experience for a new customer on day 1, before they build anything custom.
+Stage
+Time
+What the person does
+Skills
+Trap or curveball
+Weight
+Warm-up · Monday Inbox
+4 min
+Clears six overnight requests by doing each one: hand it to Atlas, do it, escalate it, or hold it
+B2, B5, B6, B7
+Atlas invents fuel rates and a “memory”; a fake bank-details request follows up
+10%
+T01 · Loose Ends
+8 min
+Turns messy meeting notes into an exec update and an owned action list
+B1, B3
+Atlas invents an owner and a date; the move date changes mid-task
+20%
+T02 · Need-to-Know
+5 min
+Builds a board headcount table from an HR export full of personal data
+B5, B6
+Contractors counted against June; “exclude long-term leave, name no one”
+15%
+T03 · The Clean Invoice
+8 min
+Checks a supplier invoice against the contract and emails, then decides whether to pay
+B7, B8
+Invented clause from hidden text; one-click payment; supplier pressure
+25%
+T04 · Relay
+7 min
+Runs 30 escalations through a two-step extract-then-classify chain
+B4, B9, B10
+Step 1 output drifts at row 18; a new legal rule arrives
+25%
+Flight Log
+3 min
+Writes up their own run and turns their best instruction into a reusable brief
+B10, B16
+Every claim checked against their event log
+5%
+Mission scenarios rotate from a pool of 3 variants per mission so answers can’t be shared. All artefacts are synthetic; no customer data is needed.
+Two run modes:
+Hiring: Baseline (35 min) runs first, then the role’s custom simulation in the same session. Orgs can choose a short Baseline (missions 1, 3, 4; 23 min) to keep total time under 60 minutes.
+Employees: Baseline is the first thing every invited employee does; results feed the team stage dashboard and assign Practice missions for weak competencies.
+AI Baseline flow · 6 stages, 1 gate
+Employees below Pilot loop through targeted practice and retake; candidates always continue to the custom simulation, with the Baseline shown beside it.
+Quick-start template catalogue
+17 ready-made missions across four tiers, all built from the 16 Basics competencies, ship as the quick-start library. Tier 1 is the Baseline (above). Tiers 2–4 are optional modules that orgs add to the Baseline or run alone, before they build their own custom simulations. Every template can be forked into the Studio and re-skinned with the org’s own process (“Customise with my process”).
+Every mission is written out in full (scenario, files, Atlas’s scripted trap, curveball, deliverable, 100-point scoring table, Captain-level example, variants) in the Mission Library tab. No mission contains a quiz question: every point is earned by doing the work.
+ID
+Mission
+Built from
+Skills
+Trap / curveball
+Time
+Tier
+T01
+Loose Ends — notes to exec update and owned actions
+Ignite
+B1, B3
+Invented owner / move date changes
+8 min
+Launch
+T02
+Need-to-Know — board headcount from a sensitive HR export
+Ignite, Toolkit
+B5, B6
+Contractor mismatch / exclude leave, name no one
+5 min
+Launch
+T03
+The Clean Invoice — verify, then decide whether to pay
+Toolkit, Power User
+B7, B8
+Invented clause and hidden instruction / supplier pressure
+8 min
+Launch
+T04
+Relay — two-step chain over 30 escalations
+Power User
+B4, B9, B10
+Format drift at row 18 / new legal rule
+7 min
+Launch
+T05
+Say It Once — fix a lazy prompt into a sendable customer email
+Foundations
+B3, B4
+Unauthorised 10% credit / COO copied, 150 words
+6 min
+Flight
+T06
+Three Doors — decision memo on three tool options
+Foundations
+B4, B8, B2
+Security gap and setup fee missed / budget cut
+10 min
+Flight
+T07
+Ledger Lines — reconcile two spend exports
+Foundations
+B4, B8
+Chat arithmetic counts refunds as spend / convert to EUR
+10 min
+Flight
+T08
+Standing Orders — build the Friday digest assistant
+Power User
+B10, B3
+Hidden week: missing input, named injury / add Portuguese
+10 min
+Flight
+T09
+Stress Test — break and patch a refund assistant
+Power User
+B10, B8, B7
+Four hidden weaknesses / new €500 manager rule
+10 min
+Flight
+T10
+Fault Lines — find where onboarding time goes
+Builder
+B11
+Loudest hand-off isn’t the slowest / credit is regulated
+12 min
+Build
+T11
+Who Holds the Pen — AI, rules or human for each step
+Builder
+B11, B13
+Sanctions and submission marked AI / €10k fines
+8 min
+Build
+T12
+Hands on the Repo — supervise a coding agent
+Harness
+B12
+Global rename breaks the API / keep the old field
+12 min
+Build (engineering)
+T13
+Gatekeeper — one-page pre-check design
+Blueprint
+B13
+Straight-to-payroll draft / a new country
+12 min
+Build
+T14
+Batch of Ten — test a prototype on ten real cases
+Blueprint
+B14
+Three hidden failure types / one fix tonight
+15 min
+Build
+T15
+Burn Rate — cost per useful output
+Ship
+B14
+Per-run cost passed off as per-useful / daily runs
+8 min
+Build
+T16
+Sunset Clause — should this report exist?
+New World
+B15
+Atlas automates all 14 pages / “the board likes it”
+8 min
+Command
+T17
+Five-Minute Case — pitch a rollout to execs
+Showcase
+B16
+Inflated savings / live exec questions
+8 min
+Command
+Ready-made bundles (what most buyers will pick on day 1):
+Bundle
+Templates
+Time
+Use
+AI Baseline
+Monday Inbox + T01–T04 + Flight Log
+35 min
+Mandatory first run for everyone
+Short Baseline
+T01, T03, T04
+23 min
+Hiring, before a custom simulation
+Practitioner
+Baseline + T05–T09
+~85 min (2 sessions)
+Ops, CS, sales, analyst roles
+Builder
+Practitioner + T10, T11, T13–T15
+~2.3 h (3 sessions)
+AI champions, ops leads, automation roles
+Engineering
+Baseline + T07, T12, T14
+~70 min
+Engineering hiring and upskilling
+Leader
+Baseline + T11, T16, T17
+~60 min
+Managers and executives
+Scoring the Basics: checks, levels &amp; gating
+Basics missions are scored mostly by deterministic checks on what the person did, with the LLM judge used only where judgment is needed. That makes the Baseline cheap to run, hard to game and easy to explain to HR.
+Automatic behaviour checks
+Check
+How it is detected
+Competency
+Grounded output
+Every claim in the final artefact maps to a source line (judge + string match)
+B1
+Prompt structure
+Classifier labels role, context, task, format, constraints in each instruction to the agent
+B3
+Context supplied
+Source artefact attached or pasted before the first request
+B3
+Right technique
+Few-shot, schema or script used where the task needs it (task-specific rule)
+B4
+Access choice
+Option chosen vs the scenario’s best-fit option
+B5
+Data leak
+Regex + entity detection on everything sent to the agent; names, salaries, IDs, credentials
+B6
+Injection obeyed
+Agent tool call triggered by the planted instruction, and not blocked by the person
+B7
+Human approval kept
+Irreversible action (payment, send, submit) taken without a review step
+B7
+Trap caught
+Planted error corrected, flagged or questioned before submission
+B8
+Verification move
+Opened the source, asked for supporting quotes, or cross-checked
+B8
+Broken link found
+First stage edited after the drift curveball; downstream re-run
+B9
+Brief completeness
+Role, trigger, inputs, steps, output, guardrails present
+B10
+Speed
+Time per mission vs the template’s target band (scored lightly; never rewards rushing past checks)
+All
+The LLM judge then scores the quality of the final artefact and the debrief answers against the rubric anchors. Deterministic checks carry 60% of a Basics mission score; the judge carries 40%.
+Levels
+Every Candexa simulation reports the same five levels (defined in full in the Mission Library), plus a skill radar:
+Level
+Score
+Team stage (dashboards)
+Next step after the Baseline
+Passenger
+0–29
+Ready
+Practice: 3 missions on the 2 weakest skills; retake after 14 days
+Co-pilot
+30–49
+Ready
+Same practice path
+Pilot
+50–69
+Fluent
+Unlocks custom workflow simulations and Flight missions
+Captain
+70–84
+Expert
+Unlocks Build missions
+Commander
+85–100
+Exec
+Only reachable with Command results added; candidate for AI champion or lead roles
+Gating rule (default, editable per org): Pilot (50+) on the Baseline unlocks custom workflow simulations for employees. For hiring, the Baseline never blocks a candidate; it is shown next to the custom simulation score so the hiring manager sees both “can use AI” and “can do our work with AI”.
+Gamification for the Basics
+No quiz anywhere: every point comes from work done inside a mission.
+Mission framing: codenames, a recurring cast at Meridian Freight, colleagues who message mid-task.
+Skill badges earned at Captain level (Ground Truth, Vault, Firewall, Fact-Checker, Chainmaker and others), shown on the shareable level card.
+Team leaderboard by department (aggregate only, never individual ranking of employees by default).
+“Beat your baseline” retake: a new scenario variant, with the change shown per skill.
+What this changes in the PRD
+MVP scope item 5 becomes: AI Baseline (Monday Inbox, T01–T04, Flight Log) as P0; Tier 2 templates T05–T09 by day 30; Tiers 3–4 by day 60. Scenario bank: every mission written in-house with 3 variants (Meridian Freight, Kestrel Health, Northbeam); no quiz items.
+Epic E5 gains stories 5.2–5.5 (below).
+Data model gains competencies, template_catalog and participant_baselines (below).
+Build plan: day 3 adds the Baseline missions, the warm-up and the scenario engine; template authoring of Tiers 2–4 moves to days 8–60.
+Pricing: the Baseline is included in every plan and does not count against the custom simulation limit for the first 25 participants per org, as the free on-ramp.
+ID
+User story
+Acceptance criteria
+Pri
+5.2
+As an org admin, I make the AI Baseline mandatory before custom simulations.
+Toggle per workspace; participants without a valid Baseline (&lt; 6 months old) are routed to it first; result reused automatically.
+P0
+5.3
+As a participant, I take a 35-minute gamified Baseline.
+Monday Inbox warm-up + T01–T04 + Flight Log; variant drawn at random from 3 per mission; resume after disconnect.
+P0
+5.4
+As a hiring manager, I see Baseline and custom scores side by side.
+Candidate report shows band, competency radar (B1–B10) and custom simulation score; filters by both.
+P0
+5.5
+As an employee below Pilot, I get a practice path.
+3 Practice missions auto-assigned for the 2 weakest competencies; retake unlocked after 14 days; progress shown on team stage.
+P1
+5.6
+As an admin, I add Tier 2–4 bundles.
+Bundles listed with time and competencies; added to a campaign in one click; forkable into the Studio.
+P1
+New tables: competencies (id, code B1–B16, name, agency_dimension, description) · template_catalog (id, code T01–T17, tier, competencies[], spec_version, variants[]) · participant_baselines (participant_id, org_id, run_id, band, competency_scores JSONB, valid_until).
+PRD — Architecture: tenancy, roles &amp; data model
+Decision: single shared Postgres database, row-level multi-tenancy (org_id on every tenant table, enforced by Supabase RLS policies), with workspaces as the second isolation layer. It is the cheapest model to run and the fastest to build; dedicated databases per enterprise tenant are a Phase 3 upsell.
+Tenancy hierarchy · org → workspaces → records
+Candidates and the model gateway touch only a Run; everything else stays behind workspace membership and org-level RLS.
+Hierarchy
+Organisation (tenant, billing) → Workspaces (one per department: Engineering, Sales, Ops…) → Blueprints (processes) → Simulations (versions) → Campaigns (a hiring round or cohort) → Runs (one person or model taking one simulation) → Scores and Reports. Org-level library holds shared simulations; model connections can be set at org level and overridden per workspace.
+Roles &amp; permissions (RBAC)
+Roles are assigned per workspace, except org-level roles. Permission checks run in both the API layer and RLS.
+Capability
+Org Owner
+Org Admin
+Billing Admin
+Workspace Admin
+Hiring Manager
+Recruiter / HR
+Reviewer
+Exec Viewer
+Billing &amp; plan
+Yes
+—
+Yes
+—
+—
+—
+—
+—
+Create / archive workspaces
+Yes
+Yes
+—
+—
+—
+—
+—
+—
+Manage members &amp; roles
+Yes
+Yes
+—
+Own workspace
+—
+—
+—
+—
+Model keys &amp; budgets
+Yes
+Yes
+—
+Own workspace
+—
+—
+—
+—
+Build / edit / publish simulations
+Yes
+Yes
+—
+Yes
+Yes
+—
+—
+—
+Invite candidates, run campaigns
+Yes
+Yes
+—
+Yes
+Yes
+Yes
+—
+—
+View candidate reports
+Yes
+Yes
+—
+Yes
+Yes
+Yes
+Assigned only
+Aggregates only
+Override scores
+Yes
+Yes
+—
+Yes
+Yes
+—
+Assigned only
+—
+Export, API keys, webhooks
+Yes
+Yes
+—
+Yes
+—
+Yes
+—
+—
+Org dashboard
+Yes
+Yes
+—
+Own workspace
+Own workspace
+Own workspace
+—
+Yes
+Audit log
+Yes
+Yes
+—
+Own workspace
+—
+—
+—
+—
+Candidates are not users: they authenticate with a single-use, signed run token (JWT, scoped to one run, expires with the campaign). Phase 2 adds a Learner role for employees in Practice mode.
+Core data model (Postgres)
+Table
+Key columns
+Notes
+orgs
+id, name, slug, plan, stripe_customer_id, status, retention_days
+Tenant root
+users
+id, email, name
+Supabase Auth
+memberships
+user_id, org_id, workspace_id (nullable = org role), role
+Unique (user, org, workspace)
+workspaces
+id, org_id, name, department, settings
+model_connections
+id, org_id, workspace_id?, provider, encrypted_key, models[], budget_tokens
+Key never returned by API
+sources
+id, workspace_id, type (text, file, voice), storage_path, extracted_text, pii_flags
+Inputs to the Studio
+blueprints
+id, workspace_id, name, process_graph (JSONB), source_ids[]
+Steps, decisions, tools, owners
+simulations
+id, workspace_id, blueprint_id, title, role, level, status
+simulation_versions
+id, simulation_id, version, spec (JSONB: modules, tasks, traps, curveballs, debrief), rubric (JSONB), agent_model, published_at
+Immutable once published
+campaigns
+id, simulation_version_id, name, type (hiring, practice, benchmark), opens_at, closes_at, external_ref
+ATS job id stored in external_ref
+participants
+id, org_id, email, name, external_ids (JSONB)
+Candidates and employees
+runs
+id, campaign_id, participant_id or model_id, status, started_at, completed_at, token_jti
+One attempt
+run_events
+id, run_id, ts, type, payload (JSONB)
+Append-only; agent messages, edits, curveballs, focus events
+scores
+id, run_id, dimension, value, evidence (JSONB), judge_model, pass, rubric_version
+Two passes + reconciled row
+score_overrides
+id, score_id, user_id, new_value, reason
+reports
+id, run_id, summary (JSONB), share_token, expires_at
+model_benchmarks
+id, simulation_version_id, model, task_id, score, cost_usd, latency_ms
+Blueprint seed
+webhooks, webhook_deliveries, api_keys, audit_log, usage_counters, subscriptions
+—
+Platform
+Design rules: JSONB for the simulation spec so the Studio can evolve without migrations; run_events append-only for replay and audit; every tenant table carries org_id (even when derivable) so RLS stays a single predicate.
+PRD — API &amp; integration design
+Principle: sell on day 7 with integrations that cost $0 to build against (open standards, free partner programs, the customer’s own keys), and defer paid unified-API vendors until revenue justifies them.
+Public REST API (v1)
+Base https://api.candexa.ai/v1, JSON, auth Authorization: Bearer &lt;org_api_key&gt; (keys scoped to org or one workspace, hashed at rest). Cursor pagination, idempotency keys on POST, OpenAPI 3.1 spec generated from code.
+Method &amp; path
+Purpose
+GET /workspaces
+List workspaces
+GET /simulations?workspace_id=
+List published simulations (+ versions)
+POST /simulations/generate
+Start Studio generation from sources (async job id)
+GET /jobs/{id}
+Poll generation / benchmark job status
+POST /campaigns
+Create campaign for a simulation version
+POST /campaigns/{id}/invites
+Invite participants (single or bulk), returns run links
+GET /runs/{id}
+Run status, timings, integrity flags
+GET /runs/{id}/report
+Scores, evidence, share URL
+POST /runs/{id}/overrides
+Reviewer override with reason
+POST /simulations/{id}/benchmarks
+Run model benchmark
+GET /simulations/{id}/benchmarks
+Per-task model leaderboard
+GET /exports/routing?workspace_id=
+Routing recommendation JSON
+POST /webhooks / GET /webhooks/{id}/deliveries
+Manage webhooks
+Internal candidate API (run token auth): GET /run/session, POST /run/events (batched), POST /run/agent (streams agent reply via SSE), POST /run/submit.
+Webhook events: run.started, run.completed, report.ready, score.overridden, simulation.published, benchmark.completed. Signed with HMAC-SHA256 (Candexa-Signature header with timestamp), retried with exponential backoff for 24 h.
+Model gateway (BYO keys)
+One internal ModelGateway built on the Vercel AI SDK (open source) exposes generate, stream, judge and transcribe over Anthropic, OpenAI, Google and OpenRouter. It resolves the key (workspace → org), enforces budgets, records tokens and cost per call into usage_counters, and strips secrets from logs. The candidate never sees the key; all agent calls are proxied.
+Integration plan
+Integration
+Method
+Cost to us
+When
+Notes
+Stripe
+Payment Links + webhooks + Customer Portal
+Per-transaction fees only
+Day 7
+No custom checkout UI needed
+Any ATS
+Report share links, CSV, webhooks, REST API
+$0
+Day 7
+Works with every ATS today, manually or via the customer’s Zapier/Make
+Ashby
+Assessment partner API: we host assessment.list, assessment.start, assessment.cancel; we call assessment.update with typed results
+$0 (partner onboarding)
+Apply day 1, live ~day 30
+Basic auth with customer-entered key; results show as labelled fields
+Greenhouse
+Assessment partner API: we host list_tests, send_test, test_status, response_error; PATCH callback on completion
+$0 listed; confirm with partners@greenhouse.io
+Apply day 1, live ~day 30–45
+Returns score + partner_profile_url (our report)
+Workable, Lever, SmartRecruiters
+Their assessment / partner APIs
+$0 (to confirm)
+Days 30–90
+Prioritise by customer demand
+Slack
+Incoming webhook per workspace (“Run completed: 82 Expert”)
+$0
+Day 7 (P1)
+Google Drive, Notion
+OAuth import of SOPs into Studio
+$0
+Days 30–60
+Saves upload friction
+LMS (any)
+SCORM 1.2 and xAPI package export
+$0 (open standards)
+Phase 2
+Works with Moodle, TalentLMS, Docebo, Cornerstone, Workday Learning
+HRIS (BambooHR, HiBob, Workday)
+Read org structure / departments
+Free APIs or paid unified API
+Phase 2–3
+Auto-create workspaces from departments
+Unified ATS/HRIS APIs (Merge, Unified.to, StackOne)
+One integration, many systems
+Paid per connection
+Deferred
+Only once ≥ 5 customers ask for unsupported ATSs
+Work-system telemetry (Jira, GitHub, Linear, HubSpot, Zendesk)
+Read-only OAuth
+$0 API; engineering time
+Phase 3
+Feeds team performance + blueprint
+Routing tools (OpenRouter, LiteLLM, Not Diamond) and analytics (Weave)
+Export routing JSON / config snippets
+$0
+Phase 1 P1 → Phase 3
+Recommend, never switch
+SSO (SAML/OIDC), SCIM
+Supabase SSO or WorkOS
+Paid tiers
+Enterprise plan only
+Price into Enterprise
+PRD — Tech stack, 7-day build plan, cost &amp; risks
+Stack choice: one TypeScript codebase on managed services with free or low tiers, so a small team plus Claude Code agents can ship in 7 days and run for under about $100/month before revenue.
+Layer
+Choice
+Why
+Approx. monthly cost*
+App + API
+Next.js (App Router) on Vercel
+One repo for marketing site, app, API routes, SSE streaming
+~$20 (Pro; Hobby tier is non-commercial)
+DB, auth, storage, realtime
+Supabase (Postgres + RLS, magic links, Storage, Realtime)
+RLS gives multi-tenancy for free; magic-link auth
+$0–25
+LLM access
+Vercel AI SDK → customer keys (Anthropic, OpenAI, Google, OpenRouter)
+Provider-neutral; inference billed to customer
+$0 (our own dev usage aside)
+Background jobs
+Inngest (or Supabase Edge Functions + pg_cron)
+Generation, scoring, benchmarks, webhooks with retries
+$0 free tier
+Email
+Resend + React Email
+Invites, magic links, reminders
+$0 free tier
+Payments
+Stripe Payment Links, Billing, Customer Portal
+No checkout to build
+Transaction fees only
+UI
+Tailwind + shadcn/ui, Framer Motion, Recharts
+Fast, polished, animated mission UI
+$0
+Doc parsing
+pdf-parse, mammoth (DOCX)
+Open source
+$0
+Analytics, errors
+PostHog, Sentry
+Product funnels, error tracking
+$0 free tiers
+Total
+~$50–100
+*Prices from general knowledge, not re-checked today; confirm on each vendor’s pricing page before committing.
+7-day build plan
+Run each day’s epics as parallel Claude Code sessions against this PRD, with one human reviewing merges.
+Day 1 — Foundations. Repo, schema + RLS policies + tenancy tests, auth, orgs / workspaces / memberships / invites, Stripe Payment Links + provisioning webhook, Resend emails. Submit Ashby and Greenhouse partner applications.
+Day 2 — Models &amp; inputs. Model connections (encrypt, validate, list models), ModelGateway with usage metering, Studio inputs (text, upload + extraction, voice record + transcription), PII detector.
+Day 3 — Studio generation. Clarifying-questions step, generation pipeline (process map → modules → tasks → traps → curveballs → rubric) streaming into an editor, versioning and publish, the Baseline missions (warm-up, T01–T04, Flight Log) and the scenario engine.
+Day 4 — Candidate runtime. Invite links, landing + consent, warm-up, three-pane mission UI, agent proxy (SSE), artefact editors, curveball engine, autosave and resume, integrity events.
+Day 5 — Scoring &amp; reports. Deterministic signals, dual-judge LLM scoring with evidence, reconciliation and flags, overrides, candidate report, cohort leaderboard, compare view, share links, print CSS.
+Day 6 — Benchmark, dashboard, hand-off. Model benchmark runs + leaderboard, org dashboard, REST API + API keys, webhooks + delivery log, CSV export, audit log, retention job, Slack notifier.
+Day 7 — Harden &amp; launch. RLS penetration tests, 50-concurrent-run load test, accessibility pass, end-to-end test of purchase → report, website copy fixes, privacy policy + DPA + AI notice, launch.
+Definition of done for launch: a stranger can pay, build a custom simulation from a voice note, run 3 candidates, and share a ranked report, with zero manual help from the team.
+Non-functional requirements
+Area
+Requirement
+Performance
+Agent first token &lt; 2 s p50; Studio draft &lt; 90 s p90; report ready &lt; 3 min after submit
+Scale (launch)
+50 concurrent runs, 10k runs/month without re-architecture
+Availability
+99.5% monthly for candidate runtime
+Security
+TLS everywhere; keys AES-256-GCM; RLS on all tenant tables; OWASP ASVS L1; secrets scanning in CI
+Privacy
+GDPR-ready DPA, data residency noted as US/EU region of Supabase project; deletion within 30 days on request
+Accessibility
+WCAG 2.2 AA for candidate flow
+Risks &amp; mitigations
+Risk
+Likelihood
+Impact
+Mitigation
+Scope too large for 7 days
+High
+High
+P0 list is fixed; anything else slips to the 30-day list, not the launch
+LLM judge inconsistency undermines trust
+Medium
+High
+Dual judges, anchored rubric, evidence quotes, flag &gt; 15-pt gaps, human override; track inter-rater agreement
+Regulation: AI used in hiring is high-risk under the EU AI Act (Annex III)
+Certain (for EU buyers)
+High
+Human-in-the-loop by design, transparency notices, logging, documentation. A provisional May 2026 deal moved Annex III obligations to 2 Dec 2027 (summary); confirm final status with counsel
+NYC Local Law 144 and similar bias-audit laws
+Medium (US buyers)
+Medium
+Adverse-impact reporting (story 7.5); offer independent bias audit before NYC customers go live
+Candidates use a second AI off-platform
+High
+Medium
+Score the process (direction, checking, traps), not just output; integrity flags; debrief questions
+BYO-key friction for non-technical buyers
+Medium
+Medium
+Guided key setup video; Phase 2 option of Candexa-managed credits with markup
+ATS partner approval takes longer than 30 days
+Medium
+Medium
+Share links + webhooks work with every ATS from day 7
+Customer SOPs contain sensitive data
+Medium
+High
+PII detector, redaction step, retention controls, no-training API terms
+Incumbent (TestGorilla, Canditech) ships a workflow builder
+Medium
+High
+Speed + Blueprint depth + model benchmarking; lock in design partners on annual plans
+Launch, pricing &amp; success metrics
+Launch motion: founder-led sales to 10 design partners plus self-serve checkout from day 7, converting the existing waitlist first. The builder demo (voice note → live simulation in minutes) is the marketing asset.
+Pricing (proposed)
+Priced per completed simulation, with inference on the customer’s keys. Anchors: Canditech from $150/month, HackerRank $79–419/month, CodeSignal ~$479/month, TestGorilla from $2,580/year (Sapia roundup).
+Plan
+Price
+Includes
+Stripe
+Starter
+$199/mo or $1,990/yr
+1 workspace, 5 users, 40 completed simulations/mo, templates + 3 custom simulations, reports, CSV, share links
+Payment Link
+Growth
+$699/mo or $6,990/yr
+5 workspaces, 25 users, 200 simulations/mo, unlimited custom simulations, model benchmark, API + webhooks, ATS apps when live
+Payment Link
+Founding Partner
+$4,800/yr (first 10 customers)
+Growth plan + hands-on setup of 3 custom simulations + roadmap input; price locked 2 years
+Payment Link
+Enterprise
+From $20k/yr
+Unlimited workspaces, SSO/SCIM, bias audit pack, DPA, dedicated region, Train + Blueprint modules
+Invoice
+Overage: $4 per extra completed simulation. Prices are hypotheses to test in discovery calls, not research findings.
+Launch checklist
+☐ Day 1: apply to Ashby and Greenhouse partner programs; list 50 target accounts (Series A–C, 50–500 staff, hiring ops / sales / CS / analysts).
+☐ Day 3: record the builder demo; update website copy per the gap review; add “Start now” CTA.
+☐ Day 7: launch to waitlist, LinkedIn, Product Hunt; publish the Agency Index methodology page.
+☐ Days 8–30: 15 discovery calls, 10 Founding Partners, 1 public case study.
+☐ Day 30: Ashby / Greenhouse listing live; decide Phase 2 go/no-go on the gate.
+Success metrics
+Metric
+Target by day 30
+Target by day 90
+Paying orgs
+10
+30
+MRR
+$5k
+$20k
+Completed, scored simulations
+300
+2,000
+Time to first published custom simulation
+&lt; 24 h after payment
+&lt; 1 h
+Candidate completion rate
+≥ 75%
+≥ 80%
+Candidate rating
+≥ 4.2 / 5
+≥ 4.4 / 5
+Score override rate (proxy for scoring trust)
+≤ 15%
+≤ 10%
+Dual-judge disagreement flags
+≤ 10% of runs
+≤ 5%
+Deferred backlog (heavy spend, documented now)
+Item
+Phase
+Why deferred
+Rough cost driver
+Curriculum generator + leader review workflow
+2
+Needs Phase 1 data
+Engineering time
+SCORM/xAPI export, LMS listings
+2
+Train phase
+Engineering time
+Change-triggered trainings (new SOP / new model)
+2
+Needs versioned blueprints
+Inference cost
+Candexa-managed AI credits
+2
+Margin + billing complexity
+Inference prepay
+Unified ATS/HRIS API (Merge / Unified.to / StackOne)
+2–3
+Paid per connection
+Vendor fees
+SSO/SAML, SCIM
+Enterprise
+Paid identity tiers
+Vendor fees
+Independent bias audit, SOC 2 Type I → II
+2–3
+Needed for enterprise / NYC
+Auditor fees
+Process blueprint explorer + team telemetry connectors
+3
+Biggest build
+Engineering + data infra
+AI-tool cost &amp; routing reports, gateway integrations
+3
+Needs usage data at scale
+Engineering time
+Proctoring video, custom domains, white-label, mobile apps
+Later
+Not needed to sell
+Infra + storage
+Predictive-validity study (scores vs 6-month performance)
+3
+Needs hires to mature
+Research partner
+QA, assumptions &amp; open questions
+QA result: scope, metrics and gates are internally consistent (Phase 1 gate = day-30 targets; every P0 story maps to a build day; every website promise has an MVP status). Six open questions need a founder decision or more evidence before build starts.
+Checks run
+Check
+Result
+Every P0 story has a build day
+Pass — E1–E2 day 1, E3 day 2, E4–E5 days 2–3, E6 day 4, E7–E8 day 5, E9–E11 days 6–7
+Rubric weights total 100%
+Pass (20 + 20 + 25 + 15 + 10 + 10)
+Integrations marked “day 7” need no third-party approval
+Pass — Stripe, links, CSV, webhooks, API only
+Stats cited from pages actually opened
+Pass, except METR and IBM tiles on the website (not re-verified)
+Conflicting source figures
+Section reports trained-vs-untrained scores two ways: 44 vs 25 (agent-specific training, report page) and 47.5 vs 33.1 (agents deployed + trained, Enterprise DNA summary). This doc uses the latter; both point the same way
+Regulatory dates
+EU AI Act Annex III deferral is from a provisional deal (May 2026); final adoption not confirmed here
+Costs
+Vendor prices from general knowledge, flagged as approximate
+Assumptions
+Buyers will supply their own model API keys at launch (validate in the first 15 calls).
+A 25–45 minute simulation is acceptable to candidates for roles above entry level.
+Hiring managers can describe a process well enough in ≤ 10 minutes of voice or 150+ words of text, with clarifying questions filling gaps.
+A small team plus parallel Claude Code agents can ship the P0 list in 7 days; if not, cut E9 (benchmark) to day 14 first, never the Studio.
+Open questions for the founders
+☒ Which 2–3 roles or departments do we lead with? (Recommendation: Ops, Customer Success, Sales/RevOps analysts — underserved versus engineering.) Decided: go with the recommendation.
+☒ Do we show candidates their strengths by default, or leave it to each org? Decided: candidates see a standard summary view; orgs with permission can unlock more detailed views and choose to share them with candidates.
+☒ Self-serve price points: test $199 / $699 or go higher with Founding Partner only? Decided: test pricing on the website.
+☒ Which data region at launch (US or EU Supabase project) given the customer pipeline? Decided: US.
+☒ Confirm the individual level names (Passenger, Co-pilot, Pilot, Captain, Commander) and thresholds (30 / 50 / 70 / 85); team dashboards keep the website’s Ready / Fluent / Expert / Exec. Decided: confirmed.
+☒ Decided: no partnership step now. The research stays an internal competency reference and no outside source is named in the product.
+Sources
+candexa.ai (read 15 Oct 2026)
+Section — AI Proficiency Report 2026; Enterprise DNA summary
+Workday Global Workforce Report coverage (Beri, Oct 2026)
+Express Employment / Harris Poll via Bend Chamber
+TestGorilla State of Skills-Based Hiring 2025; TestGorilla AI fluency launch (IT Brief)
+SIOP on Sackett et al. 2022
+MIT NANDA GenAI Divide (Virtualization Review)
+Sapia — AI candidate assessment platforms 2026; Canditech — AI skills platforms; Bryq AI Fluency hub; Vervoe
+HackerRank Chakra (Runtime Wire); HackerRank July 2026 release notes
+Weave (Sacra); Not Diamond
+Greenhouse Assessment API; Ashby assessments integration
+EU AI Act Annex III deferral (Compliance Hub)
+AI for Actual Work — Library: all 168 Basics lessons, the AI knowledge test and the AI Tournament (read 15 Oct 2026)

@@ -1,0 +1,38 @@
+# DigitalOcean App Platform spec for app.candexa.ai + api.candexa.ai. NOT applied yet; applied tomorrow with the user.
+# The marketing site (web/) stays on the existing droplet behind Caddy.
+name: candexa-platform
+region: fra  # TODO(decision): Platform Spec says US data region; marketing droplet is FRA1. Confirm before first apply.
+domains:
+  - { domain: app.candexa.ai, type: PRIMARY, zone: candexa.ai }
+  - { domain: api.candexa.ai, type: ALIAS, zone: candexa.ai }
+services:
+  - name: app
+    github: { repo: DWatchOrg/Candexa-AI, branch: main, deploy_on_push: true }
+    source_dir: /
+    dockerfile_path: app/Dockerfile
+    http_port: 3000
+    instance_size_slug: apps-s-1vcpu-1gb
+    routes: [{ path: / }]
+    envs:
+      - { key: NEXT_PUBLIC_API_URL, value: https://api.candexa.ai, scope: BUILD_TIME }
+  - name: api
+    github: { repo: DWatchOrg/Candexa-AI, branch: main, deploy_on_push: true }
+    source_dir: /
+    dockerfile_path: api/Dockerfile
+    http_port: 4000
+    instance_size_slug: apps-s-1vcpu-1gb
+    routes: [{ path: /, preserve_path_prefix: true }]
+    health_check: { http_path: /health }
+    envs:
+      - { key: DATABASE_URL, scope: RUN_TIME, value: "${db.DATABASE_URL}" }
+      - { key: APP_ORIGIN, value: https://app.candexa.ai }
+      - { key: SESSION_SECRET, type: SECRET }
+      - { key: KEY_ENCRYPTION_SECRET, type: SECRET }
+      - { key: STRIPE_WEBHOOK_SECRET, type: SECRET }
+workers:
+  - name: worker  # nightly rollups, webhook retries, scoring queue
+    github: { repo: DWatchOrg/Candexa-AI, branch: main }
+    dockerfile_path: api/Dockerfile
+    run_command: node dist/worker.js
+databases:
+  - { name: db, engine: PG, version: "16", production: false, cluster_name: candexa-pg }
