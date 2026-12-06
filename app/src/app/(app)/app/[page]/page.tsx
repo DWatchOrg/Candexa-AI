@@ -9,10 +9,11 @@ import { Dashboard } from '@/features/dashboard/Dashboard';
 import { People } from '@/features/people/People';
 import { Library } from '@/features/library/Library';
 import { Models } from '@/features/models/Models';
+import { Intel } from '@/features/intel/Intel';
 import { Integrations } from '@/features/integrations/Integrations';
 
 const FEATURES: Partial<Record<PageKey, () => React.ReactElement>> = {
-  dashboard: () => <Dashboard />, people: () => <People />, library: () => <Library />, models: () => <Models />, integrations: () => <Integrations />,
+  dashboard: () => <Dashboard />, people: () => <People />, library: () => <Library />, models: () => <Models />, integrations: () => <Integrations />, intel: () => <Intel />,
 };
 
 export default function AppPage() {
