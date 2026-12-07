@@ -1,7 +1,7 @@
 // Fixtures mirroring the prototype's sample data. Replaced by @candexa/api-client calls per docs/PORTING.md.
 export const LEVELS = [
-  { name: 'Aware', min: 0, max: 29 }, { name: 'Assisted', min: 30, max: 49 }, { name: 'Fluent', min: 50, max: 69 },
-  { name: 'Advanced', min: 70, max: 84 }, { name: 'Leading', min: 85, max: 100 },
+  { name: 'Ready', min: 0, max: 49 }, { name: 'Fluent', min: 50, max: 69 },
+  { name: 'Expert', min: 70, max: 84 }, { name: 'Executive', min: 85, max: 100 },
 ] as const;
 export const levelOf = (score: number) => [...LEVELS].reverse().find((l) => score >= l.min)!;
 export const DIMENSIONS = ['Problem framing', 'Directing AI', 'Judgment', 'Adaptation', 'Ownership', 'Initiative'] as const;

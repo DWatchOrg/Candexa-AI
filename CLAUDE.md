@@ -8,7 +8,7 @@ Monorepo: `web/` (LIVE marketing site candexa.ai: Express + static, do not break
 - Product rule: Candexa never pays for or resells model inference; customer keys are write-only (last four shown).
 - API is contract-first: change controllers/DTOs, run `npm run openapi`, then the web app consumes `@candexa/api-client` types. Never hand-write API types in the web app.
 - Every tenant table has `org_id` + RLS. Add a cross-org test for every new table.
-- Levels: Aware → Assisted → Fluent → Advanced → Leading (0–29/30–49/50–69/70–84/85–100).
+- Levels: Ready → Fluent → Expert → Executive (0–49/50–69/70–84/85–100); matches the design's code.
 - Prototype auth routing lives in `app/src/lib/routing.ts`; production derives role from seat/role records, not email.
 
 ## Commands

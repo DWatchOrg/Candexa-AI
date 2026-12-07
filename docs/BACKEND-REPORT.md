@@ -24,4 +24,4 @@
 - DigitalOcean team/project and region; confirm I should use the App Platform draft.
 - Cloudflare zone access for `app.` and `api.` records.
 - Google and Microsoft OAuth client IDs (can be dev apps first); Stripe webhook secret; Resend key for magic links.
-- Level names: the newest `Candexa App.dc.html` still uses Ready/Fluent/Expert/Executive in its code, while the Platform Spec says Aware to Leading is the decision. The app currently follows the spec; one constant (`app/src/lib/mock.ts`) to change if the spec is out of date.
+- Level names: decided by the founder — Ready → Fluent → Expert → Executive (0–49/50–69/70–84/85–100), as in the design code.
