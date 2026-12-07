@@ -1,0 +1,4 @@
+{ "version": "0.2.0", "configurations": [
+  { "name": "API (debug)", "type": "node", "request": "launch", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start:dev", "-w", "@candexa/api"], "console": "integratedTerminal" },
+  { "name": "App (debug)", "type": "node", "request": "launch", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@candexa/web"], "console": "integratedTerminal" }
+] }

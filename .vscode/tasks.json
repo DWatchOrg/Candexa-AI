@@ -1,0 +1,5 @@
+{ "version": "2.0.0", "tasks": [
+  { "label": "dev (app + api)", "type": "shell", "command": "npm run dev", "isBackground": true, "problemMatcher": [] },
+  { "label": "regenerate API client", "type": "shell", "command": "npm run openapi && npm run build -w @candexa/api-client", "problemMatcher": [] },
+  { "label": "typecheck + test", "type": "shell", "command": "npm run typecheck && npm test", "problemMatcher": [] }
+] }
