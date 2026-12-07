@@ -4,8 +4,7 @@
 name: candexa-platform
 region: fra  # TODO(decision): Platform Spec says US data region; marketing droplet is FRA1. Confirm before first apply.
 domains:
-  - { domain: app.candexa.ai, type: PRIMARY, zone: candexa.ai }
-  - { domain: api.candexa.ai, type: ALIAS, zone: candexa.ai }
+  - { domain: api.candexa.ai, type: PRIMARY, zone: candexa.ai }
 services:
   - name: api
     github: { repo: DWatchOrg/Candexa-AI, branch: main, deploy_on_push: true }
