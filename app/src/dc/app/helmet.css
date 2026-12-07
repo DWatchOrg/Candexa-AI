@@ -1,0 +1,33 @@
+
+body{margin:0;background:#FFFFFF;color:#20191D;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#C3540F;text-underline-offset:3px}
+a:hover{color:#9A410B}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #FF8233;outline-offset:2px}
+@keyframes cxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cxpulse{0%{box-shadow:0 0 0 0 rgba(255,130,51,.55)}70%{box-shadow:0 0 0 8px rgba(255,130,51,0)}100%{box-shadow:0 0 0 0 rgba(255,130,51,0)}}
+@keyframes cxslide{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes cxsweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes cxwa{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-14px,-10px) rotate(-6deg)}50%{transform:translate(-4px,-20px) rotate(0)}75%{transform:translate(10px,-8px) rotate(5deg)}}
+@keyframes cxwb{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(16px,6px) rotate(4deg)}60%{transform:translate(4px,16px) rotate(-3deg)}}
+@keyframes cxwc{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(-10px,14px) rotate(8deg)}70%{transform:translate(12px,-6px) rotate(-4deg)}}
+@keyframes cxdrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,-4%) scale(1.08)}}
+@keyframes cxorbit{to{transform:rotate(360deg)}}
+@keyframes cxcounter{to{transform:rotate(-360deg)}}
+@keyframes cxpanel{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes cxblink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes cxblinkslow{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+select{-webkit-appearance:none;appearance:none;padding-right:40px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235E5358' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 14px center !important;background-size:12px !important;text-overflow:ellipsis}
+@keyframes cxlook{0%,38%,100%{transform:translateX(0)}44%,62%{transform:translateX(-14%)}68%,86%{transform:translateX(12%)}}
+@keyframes cxbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes cxhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-14%)}55%{transform:translateY(0)}70%{transform:translateY(-5%)}}
+@keyframes cxwave{0%,100%{transform:rotate(-155deg)}50%{transform:rotate(-120deg)}}
+@keyframes cxstep{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cxcaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes cxdash{to{stroke-dashoffset:-12}}
+@keyframes cxbob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-4deg)}70%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes cxshimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
