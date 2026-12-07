@@ -1558,3 +1558,13 @@ Weave (Sacra); Not Diamond
 Greenhouse Assessment API; Ashby assessments integration
 EU AI Act Annex III deferral (Compliance Hub)
 AI for Actual Work — Library: all 168 Basics lessons, the AI knowledge test and the AI Tournament (read 15 Oct 2026)
+
+Roles, permissions and report lifecycle (v3.1 correction)
+Principle: nobody marks their own work. Candexa AI scores a run; an Org Owner or Org Admin accepts the score; only then is the result released to the employee or candidate and eligible for ATS or HRIS push.
+Super admin = Candexa platform owners: platform totals and Open network only, no customer report access.
+Org Owner / Org Admin = enterprise manager: sets up the process, approves or rejects every AI-scored report, overrides scores with reason, releases results, creates share links, pushes to ATS/HRIS.
+Department lead, Recruiter, Auditor: read reports within scope; cannot approve, reject, share externally or push.
+Employee (Member): takes simulations and training; sees only their own released results; no Reports page, no approval, share or push controls.
+Invited candidate: sees a result only if released by the employer after admin approval. Open candidate: practice scores are personal, not employer records.
+Lifecycle states: Scored by AI, Awaiting admin approval, Approved (final) or Rejected (re-score, returns to admin), Released, Pushed to ATS/HRIS.
+Acceptance criteria: approve, reject, share and push are absent or disabled for every non-admin role; push and share disabled until Approved; employee and candidate see "pending review" instead of a score; all transitions audit-logged; enforced in API and RLS.

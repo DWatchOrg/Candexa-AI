@@ -23,14 +23,21 @@ const ALL = '*' as const;
 export const ACCESS: Record<Role, typeof ALL | PageKey[]> = {
   Owner: ALL, Admin: ALL,
   'Department lead': ['jobs', 'dashboard', 'training', 'library', 'setup', 'studio', 'reports', 'compare', 'people', 'intel', 'approvals', 'blueprint', 'settings'],
-  Builder: ['dashboard', 'training', 'library', 'setup', 'studio', 'blueprint', 'models', 'settings'],
-  Recruiter: ['jobs', 'dashboard', 'library', 'setup', 'studio', 'reports', 'compare', 'integrations', 'settings'],
-  Member: ['dashboard', 'training', 'library', 'reports', 'settings'],
+  Builder: ['dashboard', 'training', 'library', 'setup', 'studio', 'blueprint', 'settings'],
+  Recruiter: ['jobs', 'dashboard', 'library', 'reports', 'compare', 'settings'],
+  Member: ['dashboard', 'training', 'library', 'settings'],
   Auditor: ['jobs', 'dashboard', 'reports', 'compare', 'people', 'models', 'approvals', 'settings'],
 };
 
 // Employee seat inside an enterprise workspace (design: "Employee · Dashboard/Training & SOPs/Organisation/Settings").
 export const EMPLOYEE_PAGES: PageKey[] = ['dashboard', 'training', 'library', 'people', 'mybadges', 'settings'];
+
+// Report actions that change a result's status or send it out. Admin-only: nobody marks their own work.
+export const ADMIN_ONLY_ACTIONS = ['approve', 'reject', 'override', 'release', 'share', 'push'] as const;
+export type AdminAction = (typeof ADMIN_ONLY_ACTIONS)[number];
+export function canAct(persona: Persona, _action: AdminAction): boolean {
+  return persona === 'Owner' || persona === 'Admin';
+}
 
 export function canAccess(persona: Persona, page: PageKey): boolean {
   if (page === 'mybadges') return true;

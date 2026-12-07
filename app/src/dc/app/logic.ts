@@ -49,9 +49,9 @@ const NAV = [
 const ACCESS = {
   Owner: '*', Admin: '*',
   'Department lead': ['jobs', 'dashboard', 'training', 'library', 'setup', 'studio', 'reports', 'compare', 'people', 'intel', 'approvals', 'blueprint', 'settings'],
-  Builder: ['dashboard', 'training', 'library', 'setup', 'studio', 'blueprint', 'models', 'settings'],
-  Recruiter: ['jobs', 'dashboard', 'library', 'setup', 'studio', 'reports', 'compare', 'integrations', 'settings'],
-  Member: ['dashboard', 'training', 'library', 'reports', 'settings'],
+  Builder: ['dashboard', 'training', 'library', 'setup', 'studio', 'blueprint', 'settings'],
+  Recruiter: ['jobs', 'dashboard', 'library', 'reports', 'compare', 'settings'],
+  Member: ['dashboard', 'training', 'library', 'settings'],
   Auditor: ['jobs', 'dashboard', 'reports', 'compare', 'people', 'models', 'approvals', 'settings']
 };
 const PAGE_TITLE = { mybadges: 'My badges & certificates', jobs: 'Candidates', dashboard: 'Dashboard', library: 'Simulations', setup: 'New simulation', reports: 'Report', compare: 'Compare candidates', people: 'Organisation', training: 'Training & SOPs', models: 'Models', intel: 'Workspace Intelligence', approvals: 'Suggestions', blueprint: 'Blueprint', studio: 'Studio', integrations: 'Integrations', settings: 'Settings' };
@@ -406,9 +406,10 @@ class Component extends DCLogic {
     }
     const nConn = INTG.filter(x => stOf(x[0]) === 'Connected').length;
     // settings
+    const admS = s.role === 'Owner' || s.role === 'Admin', stab = admS || ['profile', 'myws', 'security', 'notifs'].indexOf(s.settingsTab) >= 0 ? s.settingsTab : 'profile';
     const ITEM = (k, l, ext) => ({ l, ext: ext || '', go: k === 'integrations' ? () => this.go('integrations') : () => this.setState({ settingsTab: k }), cur: s.settingsTab === k ? 'page' : undefined, bg: s.settingsTab === k ? '#F7F1EC' : 'transparent', fg: k === 'danger' ? '#B3261E' : s.settingsTab === k ? '#20191D' : '#3A3035', fw: s.settingsTab === k ? '600' : '500' });
-    const setGroups = [['PERSONAL', [['profile', 'My profile'], ['myws', 'My workspaces'], ['security', 'Sign-in & security'], ['notifs', 'Notifications']]], ['ORGANISATION', [['org', 'Organisation profile'], ['workspaces', 'Workspaces'], ['perms', 'Roles & permissions'], ['integrations', 'Integrations', '↗'], ['billing', 'My plan & billing'], ['export', 'Data export']]], ['', [['danger', 'Delete organisation']]]].map(([label, items]) => ({ label, hasLabel: !!label, items: items.map(([k, l, e]) => ITEM(k, l, e)) }));
-    const ST = {}; ['profile', 'myws', 'security', 'notifs', 'org', 'workspaces', 'perms', 'billing', 'export', 'danger'].forEach(k => ST[k] = s.settingsTab === k);
+    const setGroups = [['PERSONAL', [['profile', 'My profile'], ['myws', 'My workspaces'], ['security', 'Sign-in & security'], ['notifs', 'Notifications']]], ['ORGANISATION', [['org', 'Organisation profile'], ['workspaces', 'Workspaces'], ['perms', 'Roles & permissions'], ['integrations', 'Integrations', '↗'], ['billing', 'My plan & billing'], ['export', 'Data export']]], ['', [['danger', 'Delete organisation']]]].filter((g, i) => admS || i === 0).map(([label, items]) => ({ label, hasLabel: !!label, items: items.map(([k, l, e]) => ITEM(k, l, e)) }));
+    const ST = {}; ['profile', 'myws', 'security', 'notifs', 'org', 'workspaces', 'perms', 'billing', 'export', 'danger'].forEach(k => ST[k] = stab === k);
     const LEADS = { Finance: 'Priya Nair', Operations: 'Aisha Rahman', Sales: 'Alexander Hale', 'Platform Engineering': 'Jun Park' };
     const MYROLE = { Finance: 'Department lead', Operations: 'Admin', Sales: 'Admin', 'Platform Engineering': 'Auditor' };
     const JOINED = { Finance: '3 Mar 2025', Operations: '3 Mar 2025', Sales: '12 May 2025', 'Platform Engineering': '19 Oct 2026' };
@@ -757,9 +758,9 @@ class Component extends DCLogic {
       saidDid: [['Checked the VAT rate in the contract', 'Opened contract p.3 at 18:32', 'Matches', '#E8F3EC', '#2F7D4F'], ['Didn\'t pay because of the email', 'Rejected the payment request at 22:10', 'Matches', '#E8F3EC', '#2F7D4F'], ['(not mentioned)', 'Pasted AI table unchanged at 05:30', 'Not mentioned', '#F7F1EC', '#3A3035']].map(([said, did, m2, bg, fg]) => ({ said, did, m: m2, bg, fg })),
       principles: PR,
       shareRows: isCand ? J.shareRows : [['Share link', 'view-only · expires in 14 days'], ['Who can open it', first + ', their manager, admins'], ['PDF', 'watermarked with viewer\'s name'], ['HRIS', pushed ? 'sent today' : 'not sent']].map(([l, v]) => ({ l, v })),
-      ...(() => { const k = isCand ? 'c' + J.job.id + J.c.n : a.id, st = (s.urAp || {})[k]; return {
-        apPending: !st, apDone: !!st, apK: st === 'approved' ? 'FINAL REPORT' : st === 'rejected' ? 'SENT BACK' : 'REVIEWED BY CANDEXA · READY FOR APPROVAL',
-        apTxt: st === 'approved' ? 'Approved by Maya Lindqvist today. This is the final report' + (isCand ? '.' : '. ' + first + ' can see it now.') : st === 'rejected' ? 'Candexa is re-scoring with a different model. The new version comes back to you for approval.' : 'All checks are done: two scoring passes, decision reading, said vs did, integrity and fairness. Approve to make it final, or reject to send it back.',
+      ...(() => { const k = isCand ? 'c' + J.job.id + J.c.n : a.id, st = (s.urAp || {})[k], adm = s.role === 'Owner' || s.role === 'Admin'; return {
+        apPending: !st, apAct: !st && adm, apWait: !st && !adm, canRelease: adm && st === 'approved', apDone: !!st, apK: st === 'approved' ? 'FINAL REPORT' : st === 'rejected' ? 'SENT BACK' : adm ? 'REVIEWED BY CANDEXA · READY FOR APPROVAL' : 'AWAITING ADMIN APPROVAL',
+        apTxt: st === 'approved' ? 'Approved by Maya Lindqvist today. This is the final report' + (isCand ? '.' : '. ' + first + ' can see it now.') : st === 'rejected' ? 'Candexa is re-scoring with a different model. The new version comes back to you for approval.' : adm ? 'All checks are done: two scoring passes, decision reading, said vs did, integrity and fairness. Approve to make it final, or reject to send it back.' : 'Candexa has finished scoring. An admin reviews and approves this report before it is final. Sharing, download to others and sending to your HRIS or ATS unlock after approval.',
         apSt: st === 'approved' ? 'Approved' : 'Re-scoring', apBg: st === 'approved' ? '#E8F3EC' : '#FFF1E6', apFg: st === 'approved' ? '#2F7D4F' : '#9A410B',
         approve: () => { this.setState({ urAp: Object.assign({}, s.urAp || {}, { [k]: 'approved' }) }); this.toast('Report approved · now final'); },
         rejectRep: () => { this.setState({ urAp: Object.assign({}, s.urAp || {}, { [k]: 'rejected' }) }); this.toast('Sent back · Candexa is re-scoring'); },
@@ -1251,6 +1252,7 @@ class Component extends DCLogic {
     const rows = M.filter(r => !dep || r[1].startsWith(dep)).map(([n, where, skill, sc, runs, av], i) => { const me = n === 'Liam Carter', base = A.rows[Math.min(i, A.rows.length - 1)]; return Object.assign({}, base, { rank: String(i + 1), rc: i === 0 ? '#C3540F' : i < 3 ? '#20191D' : '#5E5358', n: me ? n + ' (you)' : n, where, skill, sc, runs, av, ini: n.split(' ').map(w => w[0]).join(''), lvl: sc >= 85 ? 'Executive' : sc >= 70 ? 'Expert' : sc >= 50 ? 'Fluent' : 'Ready', lc: sc >= 70 ? '#2F7D4F' : '#9A6A00', rowBg: me ? '#FFF1E6' : '#FFFFFF' }); });
     const sims = A.sims.map(x => Object.assign({}, x, { start: run(x.t) }));
     return Object.assign({}, A, {
+      last: Object.assign({}, A.last, { t: 'Submitted: ' + A.last.t, sc: 'Pending admin approval', note: 'Your admin reviews and approves results before they count on your record or reach your HRIS. You can’t approve your own.' }),
       org: true, canBuild: false, isTraining: tab === 'training', isContrib: false,
       chip: 'NORTHWIND LABS', teamsL: 'Sign out', ini: 'LC', meName: 'Liam Carter', first: 'Liam',
       toTeams: () => this.setState(s.persona === 'super' ? { screen: 'super', viewAs: null, arOrg: false } : { screen: 'auth', persona: null, arOrg: false }),
@@ -1627,13 +1629,14 @@ class Component extends DCLogic {
     }
     const wsCards = s.wsList.map(n => { const row = wsRows.find(w => w.n === n); const cnt = PEOPLE.filter(p => p.ws === n).length; return { n, i: n[0], p: WS_P[n] || 'Hiring', lead: { Finance: 'Priya Nair', Operations: 'Aisha Rahman', Sales: 'Alexander Hale', 'Platform Engineering': 'Jun Park' }[n] || 'Not set', stats: [[row ? String(row.a) : '0', 'Assessed'], [row ? String(row.avg) : '—', 'Avg fluency'], [String(cnt), 'In directory']].map(([v, l]) => ({ v, l })), open: () => this.setState({ peopleTab: 'directory', pplWs: n }), edit: () => this.toast(n + ' settings: name, purpose, lead and model keys') }; });
     const AUD = [['Today 09:14', 'Maya Lindqvist', 'changed Daniel Brandt\'s score from 58 to 62 with a reason', 'Finance'], ['Today 08:40', 'Priya Nair', 'published Month-end invoice check v3', 'Finance'], ['Yesterday 17:02', 'Jun Park', 'created the workspace Platform Engineering', 'Organisation'], ['Yesterday 11:20', 'Maya Lindqvist', 'invited 6 people', 'Sales'], ['16 Oct 15:48', 'Alexander Hale', 'exported 12 reports as CSV', 'Sales'], ['16 Oct 10:05', 'System', 'flagged Claire Moreau\'s run for review', 'Finance'], ['15 Oct 09:30', 'Maya Lindqvist', 'connected an Anthropic key', 'Organisation'], ['14 Oct 13:12', 'Aisha Rahman', 'started a training cohort of 9', 'Operations']];
-    const SN = [['profile', 'My profile'], ['security', 'Security'], ['org', 'Organisation'], ['billing', 'Billing'], ['perms', 'Permissions'], ['export', 'Data export'], ['notifs', 'Notifications'], ['danger', 'Delete organisation']];
+    const SN = [['profile', 'My profile'], ['security', 'Security'], ['org', 'Organisation'], ['billing', 'Billing'], ['perms', 'Permissions'], ['export', 'Data export'], ['notifs', 'Notifications'], ['danger', 'Delete organisation']].filter(x => s.role === 'Owner' || s.role === 'Admin' || ['profile', 'security', 'notifs'].indexOf(x[0]) >= 0);
     const NP = [['decisions', 'Decisions waiting on me', 'Flags, score checks and approvals'], ['reports', 'New reports', 'When a candidate in my rounds finishes'], ['rounds', 'Rounds closing', 'Two days before a hiring round closes'], ['training', 'Team training', 'Weekly summary of fluency and training hours'], ['budget', 'Model budget', 'When a key passes 80% of its budget']];
     const swOf = (on, go, l) => ({ on: on ? 'true' : 'false', go, l, bg: on ? '#C3540F' : 'rgba(32,25,29,.18)', tx: on ? '16px' : '0px' });
     // people / settings / models / intel tabs
     const tabs = (key, list) => list.map(([k, l]) => ({ l, go: set(key, k), fg: s[key] === k ? '#20191D' : '#5E5358', bd: s[key] === k ? '#C3540F' : 'transparent', sel: s[key] === k ? 'true' : 'false' }));
     const PT = {}; ['directory', 'workspaces', 'invites', 'matrix', 'audit'].forEach(k => PT[k] = s.peopleTab === k);
-    const ST = {}; ['profile', 'security', 'org', 'billing', 'perms', 'export', 'notifs', 'danger'].forEach(k => ST[k] = s.settingsTab === k);
+    const stabN = (s.role === 'Owner' || s.role === 'Admin' || ['profile', 'security', 'notifs'].indexOf(s.settingsTab) >= 0) ? s.settingsTab : 'profile';
+    const ST = {}; ['profile', 'security', 'org', 'billing', 'perms', 'export', 'notifs', 'danger'].forEach(k => ST[k] = stabN === k);
     const IT = {}; ['setup', 'consent', 'upload', 'metrics'].forEach(k => IT[k] = s.intelTab === k);
     const permRows = [['View dashboard', '●●●●●●●'], ['Create simulations', '●●●●○○○'], ['Run hiring campaigns', '●●○○●○○'], ['See candidate reports', '●●●○●○●'], ['Manage models & keys', '●●○○○○○'], ['Approve proposals', '●●●○○○○'], ['Manage people & roles', '●●○○○○○'], ['Billing', '●○○○○○○'], ['Read audit log', '●●○○○○●']].map(([a, b]) => ({ a, cells: b.split('').map((c, i) => ({ on: c === '●', t: c === '●' ? '✓' : '–', fg: c === '●' ? '#2F7D4F' : '#B5A9A3', label: ROLES[i] + ': ' + (c === '●' ? 'allowed' : 'not allowed') })) }));
     const proposals = [
