@@ -1,4 +1,5 @@
 # DigitalOcean App Platform spec for app.candexa.ai + api.candexa.ai. NOT applied yet; applied tomorrow with the user.
+# NOTE: the front end (app/) is on Vercel; only api + worker + db are deployed here.
 # The marketing site (web/) stays on the existing droplet behind Caddy.
 name: candexa-platform
 region: fra  # TODO(decision): Platform Spec says US data region; marketing droplet is FRA1. Confirm before first apply.
@@ -6,15 +7,6 @@ domains:
   - { domain: app.candexa.ai, type: PRIMARY, zone: candexa.ai }
   - { domain: api.candexa.ai, type: ALIAS, zone: candexa.ai }
 services:
-  - name: app
-    github: { repo: DWatchOrg/Candexa-AI, branch: main, deploy_on_push: true }
-    source_dir: /
-    dockerfile_path: app/Dockerfile
-    http_port: 3000
-    instance_size_slug: apps-s-1vcpu-1gb
-    routes: [{ path: / }]
-    envs:
-      - { key: NEXT_PUBLIC_API_URL, value: https://api.candexa.ai, scope: BUILD_TIME }
   - name: api
     github: { repo: DWatchOrg/Candexa-AI, branch: main, deploy_on_push: true }
     source_dir: /

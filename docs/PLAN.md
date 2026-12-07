@@ -40,3 +40,6 @@ Mirror of Spec section 7:
 - Staging environment and branch protection on `main`.
 - Whether marketing pages get re-synced to the latest design now.
 - Spec "still to design": workspace switcher flow, billing upgrade path, Studio versioning, practice mode, candidate accessibility, People improvements.
+
+## 5. Hosting update (7 Dec)
+The Next.js app (`app/`) is hosted on **Vercel** (root directory `app`, installs from the repo root so the `@candexa/api-client` workspace resolves, env `NEXT_PUBLIC_API_URL`). The Docker/`.do` app service is no longer needed for the front end; the API and database stay on DigitalOcean. `web/` (marketing) stays on its droplet.
