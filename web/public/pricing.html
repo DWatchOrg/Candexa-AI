@@ -70,19 +70,19 @@ input[type=range]{accent-color:#C3540F}
       <span style="font-size:14px;color:#5E5358">We recommend <strong style="color:#20191D">{{ recName }}</strong>.</span>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;align-items:stretch">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:stretch">
       <sc-for list="{{ plans }}" as="p" hint-placeholder-count="4">
-        <div style="position:relative;border-radius:28px;padding:32px 26px;display:flex;flex-direction:column;gap:20px;background:{{ p.bg }};color:{{ p.fg }};box-shadow:{{ p.shadow }};transform:{{ p.lift }};transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s">
+        <div style="position:relative;min-width:0;box-sizing:border-box;border-radius:28px;padding:clamp(22px,2.4vw,32px) clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:20px;overflow-wrap:anywhere;background:{{ p.bg }};color:{{ p.fg }};box-shadow:{{ p.shadow }};transform:{{ p.lift }};transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px"><span style="font-size:20px;font-weight:600">{{ p.name }}</span>
             <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#FF8233;color:#20191D">{{ p.badgeText }}</span></sc-if>
           </div>
           <div style="display:flex;flex-direction:column;gap:2px;margin-top:-12px"><span style="font-size:15px;font-weight:600">{{ p.seatsLabel }}</span><span style="font-size:14px;color:{{ p.muted }}">{{ p.evals }}</span></div>
-          <div style="display:flex;align-items:baseline;gap:6px;min-height:56px"><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-0.02em">{{ p.price }}</span><span style="font-size:14px;color:{{ p.muted }}">{{ p.per }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-height:56px"><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.02em;white-space:nowrap">{{ p.price }}</span><span style="font-size:14px;color:{{ p.muted }}">{{ p.per }}</span></div>
           <span style="font-size:13px;color:{{ p.muted }};margin-top:-14px;min-height:18px">{{ p.billed }}</span>
           <a href="{{ p.href }}" onClick="{{ p.track }}" style="text-align:center;text-decoration:none;font-size:15px;font-weight:500;padding:14px 18px;border-radius:999px;background:{{ p.btnBg }};color:{{ p.btnFg }}" style-hover="color:{{ p.btnFg }};opacity:.9">{{ p.cta }}</a>
           <div style="display:flex;flex-direction:column;gap:11px;padding-top:18px;border-top:1px solid {{ p.line }}">
             <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="4">
-              <div style="display:flex;gap:10px;font-size:14px;line-height:1.45"><span style="color:#FF8233;font-weight:700;flex:none">✓</span><span>{{ f.t }} <sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;padding:1px 8px;border-radius:999px;background:{{ p.soonBg }};margin-left:4px">Coming soon</span></sc-if></span></div>
+              <div style="display:flex;gap:10px;font-size:14px;line-height:1.45"><span style="color:#FF8233;font-weight:700;flex:none">✓</span><span>{{ f.t }}</span></div>
             </sc-for>
           </div>
         </div>
@@ -113,13 +113,13 @@ class Component extends DCLogic {
     const rec = v <= 5 ? 0 : v <= 10 ? 1 : v <= 20 ? 2 : 3;
     const fmt = n => '$' + n.toLocaleString('en-US');
     const price = m => fmt(annual ? Math.round(m * 10 / 12) : m);
-    const billed = m => annual ? fmt(m * 10) + ' billed yearly, 2 months free' : 'Billed monthly. Save 2 months with annual.';
+    const billed = m => annual ? fmt(m * 10) + ' billed yearly' : 'Billed monthly';
     const per = annual ? '/mo' : '/month';
-    const seatsEvals = seats => seats * 5 + ' evaluations a month (5 per seat)';
+    const seatsEvals = seats => seats * 5 + ' evaluations a month';
     const raw = [
       { name: 'Starter', seatsLabel: '5 seats', evals: seatsEvals(5), price: price(149), billed: billed(149), per, cta: 'Start with Starter', features: [{ t: 'General AI evaluation' }, { t: 'AI-First Starter course' }, { t: 'Individual readiness reports' }, { t: 'Candidate debrief' }, { t: 'Unlimited workspaces' }] },
       { name: 'Team', seatsLabel: '10 seats', evals: seatsEvals(10), price: price(249), billed: billed(249), per, cta: 'Choose Team', features: [{ t: 'Everything in Starter, plus:' }, { t: 'Team dashboard' }, { t: 'Tailored interview questions' }, { t: 'ATS integration' }] },
-      { name: 'Scale', seatsLabel: '20 seats', evals: seatsEvals(20), price: price(449), billed: billed(449), per, cta: 'Choose Scale', features: [{ t: 'Everything in Team, plus:' }, { t: 'Agency Index benchmarks', soon: true }, { t: 'AI Frontier Map', soon: true }, { t: 'Upskilling practice for current staff' }, { t: 'Priority support' }] },
+      { name: 'Scale', seatsLabel: '20 seats', evals: seatsEvals(20), price: price(449), billed: billed(449), per, cta: 'Choose Scale', features: [{ t: 'Everything in Team, plus:' }, { t: 'Upskilling practice for current staff' }, { t: 'Priority support' }] },
       { name: 'Enterprise', seatsLabel: 'More than 20 seats', evals: 'Volume evaluations', price: 'Custom', billed: 'Tailored to your organisation', per: '', cta: 'Book a demo', features: [{ t: 'Role- and company-specific evaluations' }, { t: 'Organisation-wide upskilling' }, { t: 'SSO' }, { t: 'GDPR/NDPR data processing agreement' }, { t: 'Dedicated success manager' }] },
     ];
     const plans = raw.map((p, i) => {
