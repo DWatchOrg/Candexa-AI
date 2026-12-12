@@ -599,6 +599,21 @@
         ]
       }
     },
+    "/v1/admin/open/countries": {
+      "get": {
+        "operationId": "countries",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Where Candexa Open users come from (ISO country codes, counts, last 30 day sign-ups). Empty until people sign up.",
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
     "/v1/admin/users": {
       "get": {
         "operationId": "users",

@@ -1,7 +1,8 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { routeEmail } from '@/lib/routing';
+import { isPersonalEmail, routeEmail } from '@/lib/routing';
+import { CountrySelect } from '@/components/CountrySelect';
 import { useSession } from '@/lib/session';
 import { API_URL, liveApi, messageFor, post } from '@/lib/api';
 
@@ -10,6 +11,8 @@ export default function SignIn() {
   const [error, setError] = useState('');
   const [sent, setSent] = useState<{ devLink?: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [country, setCountry] = useState('');
+  const personal = liveApi && isPersonalEmail(email);
   const router = useRouter();
   const { signIn } = useSession();
 
@@ -17,7 +20,7 @@ export default function SignIn() {
     e.preventDefault();
     if (liveApi) {
       setBusy(true);
-      try { setSent(await post<{ devLink?: string }>('/v1/auth/magic-link', { email: email.trim().toLowerCase() })); } catch (err) { setError(messageFor(err)); } finally { setBusy(false); }
+      try { setSent(await post<{ devLink?: string }>('/v1/auth/magic-link', { email: email.trim().toLowerCase(), ...(personal && country ? { country } : {}) })); } catch (err) { setError(messageFor(err)); } finally { setBusy(false); }
       return;
     }
     const r = routeEmail(email);
@@ -44,6 +47,7 @@ export default function SignIn() {
           <label style={{ display: 'grid', gap: 6, fontSize: 14, fontWeight: 500 }}>Work email
             <input className="cx-input" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} placeholder="you@company.com" required />
           </label>
+          {personal && <CountrySelect value={country} onChange={setCountry} />}
           {error && <p role="alert" style={{ margin: 0, color: 'var(--cx-bad)', fontSize: 14 }}>{error}</p>}
           {sent ? (
             <div role="status" style={{ background: 'var(--cx-ok-bg)', borderRadius: 12, padding: 16, fontSize: 14, lineHeight: 1.5 }}>
@@ -53,8 +57,9 @@ export default function SignIn() {
           ) : (<button className="cx-btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Continue'}</button>)}
           {liveApi ? (<>
             <div style={{ display: 'grid', gap: 8 }}>
-              <a className="cx-btn cx-btn--ghost" href={`${API_URL}/v1/auth/oidc/google/start`}>Continue with Google</a>
-              <a className="cx-btn cx-btn--ghost" href={`${API_URL}/v1/auth/oidc/microsoft/start`}>Continue with Microsoft</a>
+              {/* Google and Microsoft sign-in are built on the API but not switched on yet. Re-enable by linking to `${API_URL}/v1/auth/oidc/{provider}/start`. */}
+              <button type="button" className="cx-btn cx-btn--ghost" disabled aria-disabled="true" title="Coming soon" style={{ opacity: 0.6, cursor: 'not-allowed' }}>Continue with Google · Coming soon</button>
+              <button type="button" className="cx-btn cx-btn--ghost" disabled aria-disabled="true" title="Coming soon" style={{ opacity: 0.6, cursor: 'not-allowed' }}>Continue with Microsoft · Coming soon</button>
             </div>
             <p style={{ fontSize: 13, color: 'var(--cx-muted)', margin: 0 }}>No password. We email you a one-time link.</p>
           </>) : <p style={{ fontSize: 13, color: 'var(--cx-muted)', margin: 0 }}>Prototype sign-in: no password. See design/prototype/Candexa Test Accounts.md.</p>}

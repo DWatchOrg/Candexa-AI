@@ -3,6 +3,7 @@
 import type { Persona } from './access';
 
 const PERSONAL = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'proton.me', 'protonmail.com'];
+export const isPersonalEmail = (raw: string) => PERSONAL.includes(raw.trim().toLowerCase().split('@')[1] ?? '');
 export const SUPER_ADMIN_EMAIL = 'geo@candexa.ai';
 
 export type RouteResult =
