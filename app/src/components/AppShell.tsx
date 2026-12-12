@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { navFor, PAGE_TITLE, type PageKey } from '@/lib/access';
 import { useSession } from '@/lib/session';
+import { NotificationBell } from './NotificationBell';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { session, ready, signOut } = useSession();
@@ -37,8 +38,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="cx-shell__top">
           <strong className="cx-ellipsis" style={{ fontFamily: 'var(--cx-sans)' }}>{title}</strong>
           <span style={{ marginLeft: 'auto', fontSize: 13, color: '#BBAFA8' }} className="cx-ellipsis">{session.org} · {session.persona}</span>
+          <NotificationBell />
           <button className="cx-btn cx-btn--ghost" style={{ color: '#EFE6DF', padding: '6px 14px' }} onClick={() => setAssistant((a) => !a)}>Candexa assistant</button>
-          <button className="cx-btn cx-btn--ghost" style={{ color: '#EFE6DF', padding: '6px 14px' }} onClick={() => { signOut(); router.replace('/sign-in'); }}>Sign out</button>
+          <button className="cx-btn cx-btn--ghost" style={{ color: '#EFE6DF', padding: '6px 14px' }} onClick={() => { void signOut().then(() => router.replace('/sign-in')); }}>Sign out</button>
         </header>
         <div style={{ display: 'grid', gridTemplateColumns: assistant ? '1fr 340px' : '1fr', minHeight: 0 }}>
           <main className="cx-shell__panel">{children}</main>

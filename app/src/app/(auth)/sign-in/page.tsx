@@ -3,15 +3,23 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { routeEmail } from '@/lib/routing';
 import { useSession } from '@/lib/session';
+import { API_URL, liveApi, messageFor, post } from '@/lib/api';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
+  const [sent, setSent] = useState<{ devLink?: string } | null>(null);
+  const [busy, setBusy] = useState(false);
   const router = useRouter();
   const { signIn } = useSession();
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (liveApi) {
+      setBusy(true);
+      try { setSent(await post<{ devLink?: string }>('/v1/auth/magic-link', { email: email.trim().toLowerCase() })); } catch (err) { setError(messageFor(err)); } finally { setBusy(false); }
+      return;
+    }
     const r = routeEmail(email);
     if (r.kind === 'refused') return setError(r.reason);
     if (r.kind === 'open') return router.push(r.home);
@@ -37,8 +45,19 @@ export default function SignIn() {
             <input className="cx-input" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} placeholder="you@company.com" required />
           </label>
           {error && <p role="alert" style={{ margin: 0, color: 'var(--cx-bad)', fontSize: 14 }}>{error}</p>}
-          <button className="cx-btn" type="submit">Continue</button>
-          <p style={{ fontSize: 13, color: 'var(--cx-muted)', margin: 0 }}>Prototype sign-in: no password. See design/prototype/Candexa Test Accounts.md.</p>
+          {sent ? (
+            <div role="status" style={{ background: 'var(--cx-ok-bg)', borderRadius: 12, padding: 16, fontSize: 14, lineHeight: 1.5 }}>
+              <strong>Check your email.</strong> If this address can sign in, a one-time link is on its way. It expires in 15 minutes.
+              {sent.devLink && <p style={{ margin: '8px 0 0' }}>Dev link: <a href={sent.devLink}>open</a></p>}
+            </div>
+          ) : (<button className="cx-btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Continue'}</button>)}
+          {liveApi ? (<>
+            <div style={{ display: 'grid', gap: 8 }}>
+              <a className="cx-btn cx-btn--ghost" href={`${API_URL}/v1/auth/oidc/google/start`}>Continue with Google</a>
+              <a className="cx-btn cx-btn--ghost" href={`${API_URL}/v1/auth/oidc/microsoft/start`}>Continue with Microsoft</a>
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--cx-muted)', margin: 0 }}>No password. We email you a one-time link.</p>
+          </>) : <p style={{ fontSize: 13, color: 'var(--cx-muted)', margin: 0 }}>Prototype sign-in: no password. See design/prototype/Candexa Test Accounts.md.</p>}
         </form>
       </section>
     </div>

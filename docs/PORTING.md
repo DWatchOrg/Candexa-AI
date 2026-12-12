@@ -50,3 +50,20 @@ Status: todo / stub (route exists, placeholder) / done. A port keeps layout, cop
 | Models | /app/models | E3 E9 | keys + benchmark + routing export done (fixtures) |
 | Settings | /app/settings | E1.2 E11 | stub |
 | Candexa assistant | panel in shell | cross-cutting | shell only |
+
+## API wiring (12 Dec 2026)
+
+Live mode switches on when `NEXT_PUBLIC_API_URL` is set (production: `https://api.candexa.ai`). Unset, the app runs on prototype fixtures, which is the "sample data" mode.
+
+| Piece | Status |
+|---|---|
+| Typed client regenerated from the platform API (107 paths) | done |
+| `lib/api.ts`: cookie session, CSRF refresh, friendly error messages | done |
+| Session from `/v1/auth/me`; persona decided by the API, never by email | done |
+| Sign-in (email link, Google, Microsoft), `/auth/verify`, `/auth/callback` | done |
+| Notification bell (`/v1/notifications`) in the app shell | done |
+| Proactive coach hook `useCoach` + `CoachNudge` (step tip, 45 s stall, thin answer, "Nudge me") | done, to be mounted in the run player when that screen is ported |
+| Response schemas for every endpoint (so view models in `lib/models.ts` can be deleted) | todo (backend DTOs) |
+| Screens still on fixtures: dashboard, library, reports, people, training, models, intel, approvals, blueprint, studio, integrations, settings, open | todo, one by one |
+
+Proactive AI moments to mount per screen are listed in the platform repo: `docs/PRD-V4.md` section 4.

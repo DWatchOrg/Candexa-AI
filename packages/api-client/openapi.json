@@ -1,690 +1,40 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/health": {
+    "/v1/notifications": {
       "get": {
-        "operationId": "health",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "system"
-        ]
-      }
-    },
-    "/v1/auth/magic-link": {
-      "post": {
-        "operationId": "magicLink",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MagicLinkRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
-            "description": ""
-          }
-        },
-        "summary": "Email a sign-in link",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/v1/auth/me": {
-      "get": {
-        "operationId": "me",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SessionResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/v1/workspaces": {
-      "get": {
-        "operationId": "workspaces",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/WorkspaceDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "tenancy"
-        ]
-      },
-      "post": {
-        "operationId": "createWorkspace",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateWorkspaceDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WorkspaceDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "tenancy"
-        ]
-      }
-    },
-    "/v1/users": {
-      "get": {
-        "operationId": "users",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/UserDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "tenancy"
-        ]
-      }
-    },
-    "/v1/invites": {
-      "post": {
-        "operationId": "invite",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/InviteDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Invite created"
-          }
-        },
-        "tags": [
-          "tenancy"
-        ]
-      }
-    },
-    "/v1/audit-log": {
-      "get": {
-        "operationId": "audit",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AuditEventDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "tenancy"
-        ]
-      }
-    },
-    "/v1/dashboard": {
-      "get": {
-        "operationId": "get",
-        "parameters": [
-          {
-            "name": "from",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DashboardDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "dashboard"
-        ]
-      }
-    },
-    "/v1/missions": {
-      "get": {
-        "operationId": "missions",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/MissionDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      }
-    },
-    "/v1/simulations": {
-      "get": {
+        "description": "Empty for a new account. The app polls this lightly or on focus.",
         "operationId": "list",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/SimulationDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      }
-    },
-    "/v1/simulations/{id}": {
-      "get": {
-        "operationId": "one",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SimulationDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      }
-    },
-    "/v1/studio/drafts": {
-      "post": {
-        "operationId": "draft",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/StudioDraftRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StudioDraftDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      },
-      "get": {
-        "operationId": "drafts",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/StudioDraftDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      }
-    },
-    "/v1/studio/drafts/{id}/publish": {
-      "post": {
-        "operationId": "publish",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": "Publish creates an immutable version",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SimulationDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "simulations"
-        ]
-      }
-    },
-    "/v1/campaigns": {
-      "get": {
-        "operationId": "list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CampaignDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "campaigns"
-        ]
-      },
-      "post": {
-        "operationId": "create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateCampaignDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CampaignDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "campaigns"
-        ]
-      }
-    },
-    "/v1/runs/{id}/events": {
-      "post": {
-        "operationId": "runEvents",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunEventBatch"
-              }
-            }
-          }
-        },
-        "responses": {
-          "202": {
             "description": ""
           }
         },
-        "summary": "Batch run events (append-only run_events)",
+        "summary": "My notifications (newest first) with the unread count",
         "tags": [
-          "campaigns"
+          "notifications"
         ]
       }
     },
-    "/v1/runs/{id}/submit": {
+    "/v1/notifications/read-all": {
       "post": {
-        "operationId": "submit",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "operationId": "readAll",
+        "parameters": [],
         "responses": {
-          "202": {
+          "204": {
             "description": ""
           }
         },
+        "summary": "Mark everything read",
         "tags": [
-          "campaigns"
+          "notifications"
         ]
       }
     },
-    "/v1/reports/compare": {
-      "get": {
-        "operationId": "compare",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ReportDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "reports"
-        ]
-      }
-    },
-    "/v1/reports/{participantId}": {
-      "get": {
-        "operationId": "report",
-        "parameters": [
-          {
-            "name": "participantId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReportDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "reports"
-        ]
-      }
-    },
-    "/v1/reports/{participantId}/override": {
+    "/v1/notifications/{id}/read": {
       "post": {
-        "operationId": "override",
-        "parameters": [
-          {
-            "name": "participantId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/OverrideDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Human override with mandatory reason; audited.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReportDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "reports"
-        ]
-      }
-    },
-    "/v1/model-connections": {
-      "get": {
-        "operationId": "list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ModelConnectionDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "models"
-        ]
-      },
-      "post": {
-        "operationId": "create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateModelConnectionDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ModelConnectionDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "models"
-        ]
-      }
-    },
-    "/v1/model-connections/{id}/rotate": {
-      "post": {
-        "operationId": "rotate",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RotateKeyDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ModelConnectionDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "models"
-        ]
-      }
-    },
-    "/v1/model-connections/{id}": {
-      "delete": {
-        "operationId": "remove",
+        "operationId": "read",
         "parameters": [
           {
             "name": "id",
@@ -700,83 +50,101 @@
             "description": ""
           }
         },
+        "summary": "Mark one notification read",
         "tags": [
-          "models"
+          "notifications"
         ]
       }
     },
-    "/v1/benchmarks": {
+    "/v1/me/data-export": {
       "get": {
-        "operationId": "benchmarks",
+        "description": "Includes released results only; unreleased drafts and internal review notes stay with the employer.",
+        "operationId": "exportData",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BenchmarkRowDto"
-                  }
-                }
-              }
-            }
+            "description": ""
           }
         },
+        "summary": "Download all my personal data as JSON",
         "tags": [
-          "models"
+          "compliance"
         ]
       }
     },
-    "/v1/benchmarks/routing-export": {
-      "get": {
-        "operationId": "routing",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Recommend, never switch. JSON for OpenRouter / LiteLLM / Not Diamond.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RoutingExportDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "models"
-        ]
-      }
-    },
-    "/v1/integrations": {
-      "get": {
-        "operationId": "list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/IntegrationDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "integrations"
-        ]
-      }
-    },
-    "/v1/integrations/{id}/test": {
+    "/v1/me/deletion": {
       "post": {
-        "operationId": "test",
+        "description": "Sends a confirmation email. Nothing is deleted until the link is confirmed, then there is a 14-day grace period.",
+        "operationId": "requestDeletion",
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "summary": "Ask to delete my account",
+        "tags": [
+          "compliance"
+        ]
+      },
+      "get": {
+        "operationId": "status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Status of my deletion request",
+        "tags": [
+          "compliance"
+        ]
+      }
+    },
+    "/v1/me/deletion/confirm": {
+      "post": {
+        "operationId": "confirm",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Confirm deletion with the emailed token",
+        "tags": [
+          "compliance"
+        ]
+      }
+    },
+    "/v1/me/deletion/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Cancel a scheduled deletion during the grace period",
+        "tags": [
+          "compliance"
+        ]
+      }
+    },
+    "/v1/reports/{id}/pdf": {
+      "get": {
+        "description": "Only approved, released or pushed reports.",
+        "operationId": "pdf",
         "parameters": [
           {
             "name": "id",
@@ -789,71 +157,1134 @@
         ],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TestConnectionResult"
-                }
-              }
-            }
+            "description": ""
           }
         },
+        "summary": "Download an approved report as a PDF",
         "tags": [
-          "integrations"
+          "reports"
         ]
       }
     },
-    "/v1/api-keys": {
+    "/v1/reports/fairness": {
       "get": {
-        "operationId": "keys",
+        "description": "Uses only voluntary self-identification answers. Pass mark is a score of 70. Groups under 5 people are not shown.",
+        "operationId": "fairness",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ApiKeyDto"
-                  }
-                }
-              }
-            }
+            "description": ""
           }
         },
+        "summary": "Adverse-impact (four-fifths) report by a self-ID field",
         "tags": [
-          "integrations"
+          "reports"
         ]
-      },
+      }
+    },
+    "/v1/public/profiles/{handle}": {
+      "get": {
+        "operationId": "profile",
+        "parameters": [
+          {
+            "name": "handle",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public profile (only when the person made it public)",
+        "tags": [
+          "public"
+        ]
+      }
+    },
+    "/v1/public/certificates/{code}": {
+      "get": {
+        "description": "Anyone holding the code can verify it. The holder is shown by handle only if their profile is public.",
+        "operationId": "certificate",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify a certificate by its code",
+        "tags": [
+          "public"
+        ]
+      }
+    },
+    "/v1/coach/hint": {
       "post": {
-        "operationId": "createKey",
+        "description": "Hints are for practice and training only (Open runs and training campaigns), never for hiring or baseline assessments, so scores stay comparable. Falls back to a rule-based nudge when AI is off or capped. Every hint is logged.",
+        "operationId": "hint",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateApiKeyDto"
+                "$ref": "#/components/schemas/HintBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "A proactive nudge for the current simulation step",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/v1/coach/next": {
+      "get": {
+        "description": "Deterministic (no AI cost). Brand-new users get starter picks.",
+        "operationId": "next",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "What to practise next, from my own results",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/v1/coach/org-insights": {
+      "get": {
+        "description": "Deterministic. Empty arrays until there are scored runs.",
+        "operationId": "orgInsights",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Where the organisation is weakest, with training to assign",
+        "tags": [
+          "coach"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/v1/admin/system": {
+      "get": {
+        "description": "For the super admin dashboard and the go-live checklist.",
+        "operationId": "system",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Which integrations are switched on (booleans only, never values)",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/v1/open/library": {
+      "get": {
+        "description": "Empty array until content is published; the UI shows the first-use empty state.",
+        "operationId": "library",
+        "parameters": [
+          {
+            "name": "kind",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Published Candexa Open simulations and trainings",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/content/{id}": {
+      "get": {
+        "operationId": "content",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/runs": {
+      "post": {
+        "operationId": "start",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartBody"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiKeyCreated"
-                }
+            "description": ""
+          }
+        },
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/runs/{id}/submit": {
+      "post": {
+        "operationId": "submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitBody"
               }
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Submit answers; scored now when AI is on, otherwise queued",
         "tags": [
-          "integrations"
+          "open"
+        ]
+      }
+    },
+    "/v1/open/runs/{id}": {
+      "get": {
+        "operationId": "run",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/me": {
+      "get": {
+        "operationId": "me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "My Open profile: stats, badges, history. Empty arrays and nulls for a brand-new user.",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/me/profile": {
+      "patch": {
+        "operationId": "profile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/leaderboard": {
+      "get": {
+        "operationId": "leaderboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Opted-in people only. Never lists anyone who has not chosen to show themselves.",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/demand": {
+      "post": {
+        "operationId": "demand",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Ask for a simulation that does not exist yet (feeds demand gaps)",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/studio/drafts": {
+      "post": {
+        "operationId": "draft",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DescribeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Describe a workflow; Candexa builds a private simulation (one free build per person)",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/open/contributions/{id}": {
+      "post": {
+        "operationId": "contribute",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Offer my draft to Candexa Open. A platform admin reviews it before it is public.",
+        "tags": [
+          "open"
+        ]
+      }
+    },
+    "/v1/admin/overview": {
+      "get": {
+        "operationId": "overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Platform totals. Every number is 0 on a fresh install; the UI shows empty states.",
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/users": {
+      "get": {
+        "operationId": "users",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/orgs": {
+      "get": {
+        "operationId": "orgs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/contributions": {
+      "get": {
+        "operationId": "contributions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Drafts offered to Candexa Open, waiting for review",
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/contributions/{id}/decision": {
+      "post": {
+        "operationId": "decide",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/content": {
+      "post": {
+        "operationId": "build",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Describe a workflow and let Candexa build a simulation or training. Founder-paid, publishes to Open when asked.",
+        "tags": [
+          "super-admin"
+        ]
+      },
+      "get": {
+        "operationId": "content",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/content/{id}/publish": {
+      "post": {
+        "operationId": "publish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/demand-gaps": {
+      "get": {
+        "operationId": "gaps",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "What people asked for that does not exist, grouped",
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/budgets": {
+      "get": {
+        "operationId": "budgets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      },
+      "put": {
+        "operationId": "setBudget",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Set an AI spending cap. Applies before the next model call.",
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/admin/audit": {
+      "get": {
+        "operationId": "audit_",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "super-admin"
+        ]
+      }
+    },
+    "/v1/billing": {
+      "get": {
+        "operationId": "plan",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Plan, seats and status. Admin only: employees and candidates never see billing.",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/billing/portal": {
+      "post": {
+        "operationId": "portal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Open the Stripe customer portal (invoices, card, plan)",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/billing/plans": {
+      "get": {
+        "operationId": "plans",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Plan catalogue with features and seat limits (prices come from Stripe)",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/billing/change": {
+      "post": {
+        "description": "Owner only. The subscription row updates from the Stripe webhook, so what you see in billing is always what Stripe charges.",
+        "operationId": "change",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "summary": "Change plan and/or seats (prorated by Stripe)",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/billing/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "summary": "Cancel at the end of the period, or undo that",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/billing/invoices": {
+      "get": {
+        "operationId": "invoices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Invoices (empty until the first one is issued)",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/org": {
+      "get": {
+        "operationId": "org",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "My organisation and my role in it",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/workspaces": {
+      "get": {
+        "operationId": "workspaces",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      },
+      "post": {
+        "operationId": "createWs",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/members": {
+      "get": {
+        "operationId": "members",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/members/{id}/role": {
+      "patch": {
+        "operationId": "setRole",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/invites": {
+      "post": {
+        "operationId": "invite",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Invite a person. Admin only. Sends an email with a one-time link.",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/invites/accept": {
+      "post": {
+        "operationId": "accept",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Accept an invite. The signed-in email must match the invited email.",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/audit-log": {
+      "get": {
+        "operationId": "audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/reports": {
+      "get": {
+        "operationId": "reports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reports with their review state",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/approvals": {
+      "get": {
+        "operationId": "approvals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reports waiting for admin approval",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/reports/{id}/approve": {
+      "post": {
+        "operationId": "approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/reports/{id}/reject": {
+      "post": {
+        "operationId": "reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/reports/{id}/release": {
+      "post": {
+        "operationId": "release",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Make an approved report visible to the person it is about",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/reports/{id}/push": {
+      "post": {
+        "operationId": "push",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Send an approved report to an ATS or HRIS, or export CSV",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/me/results": {
+      "get": {
+        "operationId": "myResults",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Only my own results, and only after an admin released them. Empty until then.",
+        "tags": [
+          "organisation"
+        ]
+      }
+    },
+    "/v1/api-keys": {
+      "get": {
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "API keys. The secret is never returned after creation.",
+        "tags": [
+          "hand-off"
+        ]
+      },
+      "post": {
+        "operationId": "create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create an API key. The full secret is shown exactly once.",
+        "tags": [
+          "hand-off"
         ]
       }
     },
@@ -876,69 +1307,1048 @@
           }
         },
         "tags": [
-          "integrations"
+          "hand-off"
         ]
       }
     },
-    "/v1/webhooks": {
+    "/v1/dashboard": {
       "get": {
-        "operationId": "hooks",
+        "operationId": "get",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/WebhookDto"
-                  }
-                }
-              }
-            }
+            "description": ""
+          }
+        },
+        "summary": "Organisation dashboard from real data. isEmpty is true until the first scored run, so the UI shows its empty state (with an optional sample-data toggle on the front end only).",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/v1/simulations": {
+      "get": {
+        "operationId": "sims",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
           }
         },
         "tags": [
-          "integrations"
+          "simulations-and-campaigns"
         ]
-      },
+      }
+    },
+    "/v1/simulations/build": {
       "post": {
-        "operationId": "createHook",
+        "operationId": "build",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateWebhookDto"
+                "$ref": "#/components/schemas/BuildBody"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WebhookDto"
-                }
+            "description": ""
+          }
+        },
+        "summary": "Describe a workflow; Candexa drafts a simulation for your organisation",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/simulations/{id}/publish": {
+      "post": {
+        "operationId": "publishSim",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Publish. A published version is immutable.",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/campaigns": {
+      "get": {
+        "operationId": "campaigns",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      },
+      "post": {
+        "operationId": "campaign",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignBody"
               }
             }
           }
         },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
         "tags": [
-          "integrations"
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/campaigns/{id}/invite": {
+      "post": {
+        "operationId": "invite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteManyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Invite candidates (link by email) or employees (assigned in app). Uses seats only for employees.",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/c/{code}": {
+      "get": {
+        "operationId": "cView",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/c/{code}/start": {
+      "post": {
+        "operationId": "cStart",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/c/{code}/submit": {
+      "post": {
+        "operationId": "cSubmit",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/assignments": {
+      "get": {
+        "operationId": "mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Assessments assigned to me. Empty until an admin assigns one.",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/assignments/{id}": {
+      "get": {
+        "operationId": "myOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/assignments/{id}/start": {
+      "post": {
+        "operationId": "myStart",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/assignments/{id}/submit": {
+      "post": {
+        "operationId": "mySubmit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/reports/{id}/override": {
+      "post": {
+        "operationId": "override",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverrideBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Override the AI score with a written reason, before approval. Recorded in the audit log.",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/exports/results.csv": {
+      "get": {
+        "operationId": "csv",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CSV of approved results only (never awaiting-approval or rejected).",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "operationId": "listModels",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      },
+      "post": {
+        "operationId": "addModel",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/models/{id}": {
+      "delete": {
+        "operationId": "delModel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/webhooks": {
+      "get": {
+        "operationId": "hookList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      },
+      "post": {
+        "operationId": "hookAdd",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HookBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a webhook. Payloads are signed (x-candexa-signature = HMAC-SHA256 of \"timestamp.body\"). The signing secret is shown once.",
+        "tags": [
+          "simulations-and-campaigns"
         ]
       }
     },
     "/v1/webhooks/{id}": {
       "delete": {
-        "operationId": "removeHook",
+        "operationId": "hookDel",
         "parameters": [
           {
             "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/trainings": {
+      "get": {
+        "operationId": "trainings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      },
+      "post": {
+        "operationId": "addTraining",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/trainings/{id}/publish": {
+      "post": {
+        "operationId": "pubTraining",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/trainings/{id}/assign": {
+      "post": {
+        "operationId": "assign",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/trainings": {
+      "get": {
+        "operationId": "myTrainings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Training assigned to me. Empty until assigned.",
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/me/trainings/{id}/progress": {
+      "put": {
+        "operationId": "progress",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "simulations-and-campaigns"
+        ]
+      }
+    },
+    "/v1/reports/{id}/shares": {
+      "post": {
+        "description": "Only approved, released or pushed reports can be shared. The link is shown once, expires (1-30 days, default 7) and can be revoked.",
+        "operationId": "create",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a read-only link to an approved report",
+        "tags": [
+          "reports"
+        ]
+      },
+      "get": {
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Share links for a report (never the secret)",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/v1/shares/{id}": {
+      "delete": {
+        "operationId": "revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke a share link immediately",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/v1/shared/{token}": {
+      "get": {
+        "description": "No account needed. Expired, revoked and unapproved links all return the same 404.",
+        "operationId": "view",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public read-only report by share link",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/v1/dashboard/trends": {
+      "get": {
+        "description": "One point per day, zero-filled. Empty arrays of zeros for a new organisation.",
+        "operationId": "trends",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Daily series for the dashboard charts",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "description": "Returns a short-lived signed URL. PUT the bytes to it with the exact Content-Type given, then call /complete. Max 25 MB; PDF, text, CSV, Markdown, PNG, JPEG, DOCX, XLSX.",
+        "operationId": "start",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Start an upload",
+        "tags": [
+          "files"
+        ]
+      },
+      "get": {
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Files in this organisation. Empty list for a new one.",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/v1/files/{id}/complete": {
+      "post": {
+        "operationId": "complete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Confirm the upload arrived and is within the size limit",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/v1/files/{id}/download": {
+      "get": {
+        "operationId": "download",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Short-lived download link (2 minutes)",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/v1/files/{id}": {
+      "delete": {
+        "operationId": "remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/v1/scim/tokens": {
+      "get": {
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "SCIM tokens (never the secret)",
+        "tags": [
+          "scim"
+        ]
+      },
+      "post": {
+        "description": "Base URL for the provider: {api}/scim/v2. The token is shown exactly once.",
+        "operationId": "create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a SCIM token for Okta, Entra ID or another identity provider",
+        "tags": [
+          "scim"
+        ]
+      }
+    },
+    "/v1/scim/tokens/{id}": {
+      "delete": {
+        "operationId": "revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "scim"
+        ]
+      }
+    },
+    "/v1/integrations": {
+      "get": {
+        "description": "Every provider is listed so the screen is never blank; status is \"not_connected\" until an admin connects it.",
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Hiring and HR systems and their connection status",
+        "tags": [
+          "integrations"
+        ]
+      }
+    },
+    "/v1/integrations/{provider}/connect": {
+      "post": {
+        "description": "Returns the webhook URL and signing secret once. Point the ATS webhook at the URL and sign payloads with the secret (HMAC-SHA256 of the body). An API key, if given, is stored encrypted and never shown again.",
+        "operationId": "connect",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Connect a system",
+        "tags": [
+          "integrations"
+        ]
+      }
+    },
+    "/v1/integrations/{provider}/campaign": {
+      "post": {
+        "operationId": "setCampaign",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Choose which campaign new candidates from this system are invited to",
+        "tags": [
+          "integrations"
+        ]
+      }
+    },
+    "/v1/integrations/{provider}/events": {
+      "get": {
+        "operationId": "events",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Recent inbound events and what happened to each",
+        "tags": [
+          "integrations"
+        ]
+      }
+    },
+    "/v1/integrations/{provider}": {
+      "delete": {
+        "operationId": "disconnect",
+        "parameters": [
+          {
+            "name": "provider",
             "required": true,
             "in": "path",
             "schema": {
@@ -956,36 +2366,12 @@
         ]
       }
     },
-    "/v1/webhook-deliveries": {
-      "get": {
-        "operationId": "deliveries",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/WebhookDeliveryDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "integrations"
-        ]
-      }
-    },
-    "/v1/webhook-deliveries/{id}/retry": {
+    "/v1/integrations/hooks/{token}": {
       "post": {
-        "operationId": "retry",
+        "operationId": "hook",
         "parameters": [
           {
-            "name": "id",
+            "name": "token",
             "required": true,
             "in": "path",
             "schema": {
@@ -994,25 +2380,66 @@
           }
         ],
         "responses": {
-          "202": {
+          "200": {
             "description": ""
           }
         },
+        "summary": "Inbound ATS webhook (signed). Creates a candidate invitation for the connected campaign.",
         "tags": [
           "integrations"
         ]
       }
     },
-    "/v1/events": {
+    "/v1/benchmarks": {
       "post": {
-        "operationId": "ingest",
+        "description": "Each model runs on the organisation's own key. Quality is judged by Candexa's capped AI (503 ai_not_configured until the platform key is set). Keys are never returned.",
+        "operationId": "run",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/IngestEvents"
+                "$ref": "#/components/schemas/BenchBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Run one task across up to four connected models and rank them",
+        "tags": [
+          "models"
+        ]
+      },
+      "get": {
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Past benchmark runs. Empty list for a new organisation.",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/v1/auth/magic-link": {
+      "post": {
+        "description": "Same response whether or not the account exists. Rate limited per IP and per email.",
+        "operationId": "link",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkBody"
               }
             }
           }
@@ -1022,45 +2449,178 @@
             "description": ""
           }
         },
-        "summary": "Ingest normalised activity events (append-only)",
+        "summary": "Email a one-time sign-in link",
         "tags": [
-          "events"
+          "auth"
         ]
       }
     },
-    "/v1/billing/usage": {
-      "get": {
-        "operationId": "usage",
+    "/v1/auth/verify": {
+      "post": {
+        "description": "Sets the HttpOnly cx_session cookie and returns the CSRF token to send as x-csrf-token on every mutation.",
+        "operationId": "verify",
         "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UsageDto"
-                }
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyBody"
               }
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Exchange a link token for a session",
         "tags": [
-          "events"
+          "auth"
         ]
       }
     },
-    "/v1/billing/stripe-webhook": {
-      "post": {
-        "operationId": "stripe",
+    "/v1/auth/me": {
+      "get": {
+        "operationId": "me",
         "parameters": [],
         "responses": {
           "200": {
             "description": ""
           }
         },
-        "summary": "Stripe Payment Link webhook: creates org + default workspace. Verify signature.",
+        "summary": "Who am I, which persona, which workspace",
         "tags": [
-          "events"
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/csrf": {
+      "get": {
+        "description": "Call once on app load. Cross-site pages cannot read the response (CORS allows only the app origin), so this is safe as a GET.",
+        "operationId": "csrf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Get a fresh CSRF token for this session",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/switch-org": {
+      "post": {
+        "operationId": "switchOrg",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrgBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Switch the active workspace organisation",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/oidc/{provider}/start": {
+      "get": {
+        "description": "Redirects to the provider. 503 oidc_not_configured until the client id and secret are set.",
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Begin Google or Microsoft sign-in",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/v1/auth/oidc/{provider}/callback": {
+      "get": {
+        "operationId": "callback",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "error",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Provider redirect target. Sets the session cookie and returns to the app.",
+        "tags": [
+          "auth"
         ]
       }
     }
@@ -1072,7 +2632,12 @@
     "contact": {}
   },
   "tags": [],
-  "servers": [],
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "Local"
+    }
+  ],
   "components": {
     "securitySchemes": {
       "session": {
@@ -1087,956 +2652,149 @@
       }
     },
     "schemas": {
-      "MagicLinkRequest": {
+      "ConfirmBody": {
         "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email"
-        ]
+        "properties": {}
       },
-      "SessionResponse": {
+      "HintBody": {
         "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "persona": {
-            "type": "string",
-            "enum": [
-              "Owner",
-              "Admin",
-              "Department lead",
-              "Builder",
-              "Recruiter",
-              "Member",
-              "Auditor",
-              "Employee",
-              "Super admin"
-            ]
-          },
-          "orgId": {
-            "type": "string"
-          },
-          "orgName": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "persona",
-          "orgId",
-          "orgName",
-          "name"
-        ]
+        "properties": {}
       },
-      "WorkspaceDto": {
+      "StartBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "department": {
-            "type": "string"
-          },
-          "members": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "department",
-          "members"
-        ]
+        "properties": {}
       },
-      "CreateWorkspaceDto": {
+      "SubmitBody": {
         "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "department": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ]
+        "properties": {}
       },
-      "UserDto": {
+      "ProfileBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          },
-          "role": {
-            "type": "string",
-            "enum": [
-              "Owner",
-              "Admin",
-              "Department lead",
-              "Builder",
-              "Recruiter",
-              "Member",
-              "Auditor"
-            ]
-          },
-          "workspaceIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "level": {
-            "type": "string",
-            "enum": [
-              "Aware",
-              "Assisted",
-              "Fluent",
-              "Advanced",
-              "Leading"
-            ]
-          },
-          "baselineValidUntil": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "email",
-          "role",
-          "workspaceIds"
-        ]
+        "properties": {}
       },
-      "InviteDto": {
+      "DemandBody": {
         "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "team_member",
-              "candidate"
-            ]
-          },
-          "role": {
-            "type": "string",
-            "enum": [
-              "Owner",
-              "Admin",
-              "Department lead",
-              "Builder",
-              "Recruiter",
-              "Member",
-              "Auditor"
-            ]
-          },
-          "workspaceId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "kind",
-          "role"
-        ]
+        "properties": {}
       },
-      "AuditEventDto": {
+      "DescribeBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "at": {
-            "type": "string"
-          },
-          "actor": {
-            "type": "string"
-          },
-          "action": {
-            "type": "string"
-          },
-          "target": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "at",
-          "actor",
-          "action",
-          "target"
-        ]
+        "properties": {}
       },
-      "KpiDto": {
+      "DecisionBody": {
         "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "delta": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "label",
-          "value"
-        ]
+        "properties": {}
       },
-      "DashboardDto": {
+      "BuildBody": {
         "type": "object",
-        "properties": {
-          "kpis": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/KpiDto"
-            }
-          },
-          "levelDistribution": {
-            "description": "Percent per level, Aware → Leading",
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "needingAttention": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "kpis",
-          "levelDistribution",
-          "needingAttention"
-        ]
+        "properties": {}
       },
-      "MissionDto": {
+      "BudgetBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "tier": {
-            "type": "string"
-          },
-          "minutes": {
-            "type": "number"
-          },
-          "blurb": {
-            "type": "string"
-          },
-          "coverage": {
-            "description": "Dimension coverage, same order as DIMENSIONS",
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "gate": {
-            "type": "string",
-            "enum": [
-              "Aware",
-              "Assisted",
-              "Fluent",
-              "Advanced",
-              "Leading"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "tier",
-          "minutes",
-          "blurb",
-          "coverage",
-          "gate"
-        ]
+        "properties": {}
       },
-      "SimulationDto": {
+      "ChangeBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "version": {
-            "type": "number"
-          },
-          "status": {
-            "type": "string"
-          },
-          "missionIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "version",
-          "status",
-          "missionIds"
-        ]
+        "properties": {}
       },
-      "StudioDraftRequest": {
+      "CancelBody": {
         "type": "object",
-        "properties": {
-          "mode": {
-            "type": "string",
-            "enum": [
-              "describe",
-              "upload",
-              "voice"
-            ]
-          },
-          "text": {
-            "type": "string"
-          },
-          "sourceIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "mode"
-        ]
+        "properties": {}
       },
-      "StudioDraftDto": {
+      "WsBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "piiFlags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "spec": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "status",
-          "piiFlags",
-          "spec"
-        ]
+        "properties": {}
       },
-      "CampaignDto": {
+      "RoleBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "purpose": {
-            "type": "string"
-          },
-          "participants": {
-            "type": "number"
-          },
-          "completionRate": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "purpose",
-          "participants",
-          "completionRate"
-        ]
+        "properties": {}
       },
-      "CreateCampaignDto": {
+      "InviteBody": {
         "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "simulationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "purpose": {
-            "type": "string",
-            "enum": [
-              "hire",
-              "upskill",
-              "baseline"
-            ]
-          },
-          "modelConnectionId": {
-            "type": "string"
-          },
-          "windowEnds": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "name",
-          "simulationIds",
-          "purpose"
-        ]
+        "properties": {}
       },
-      "RunEventDto": {
+      "AcceptBody": {
         "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "at": {
-            "type": "string"
-          },
-          "payload": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "type",
-          "at"
-        ]
+        "properties": {}
       },
-      "RunEventBatch": {
+      "DecideBody": {
         "type": "object",
-        "properties": {
-          "events": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RunEventDto"
-            }
-          }
-        },
-        "required": [
-          "events"
-        ]
+        "properties": {}
       },
-      "ReportDto": {
+      "PushBody": {
         "type": "object",
-        "properties": {
-          "participantId": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "score": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100
-          },
-          "level": {
-            "type": "string",
-            "enum": [
-              "Aware",
-              "Assisted",
-              "Fluent",
-              "Advanced",
-              "Leading"
-            ]
-          },
-          "dimensions": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "evidence": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "integrity": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "participantId",
-          "name",
-          "score",
-          "level",
-          "dimensions",
-          "evidence",
-          "integrity"
-        ]
+        "properties": {}
       },
-      "OverrideDto": {
+      "KeyBody": {
         "type": "object",
-        "properties": {
-          "score": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100
-          },
-          "reason": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "score",
-          "reason"
-        ]
+        "properties": {}
       },
-      "ModelConnectionDto": {
+      "CampaignBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "provider": {
-            "type": "string",
-            "enum": [
-              "anthropic",
-              "openai",
-              "gemini",
-              "openrouter"
-            ]
-          },
-          "label": {
-            "type": "string"
-          },
-          "keyLast4": {
-            "type": "string",
-            "description": "Keys are write-only; only the last four characters are ever returned."
-          },
-          "status": {
-            "type": "string"
-          },
-          "monthlyCap": {
-            "type": "number"
-          },
-          "spendMtd": {
-            "type": "number"
-          },
-          "latencyMs": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "provider",
-          "label",
-          "keyLast4",
-          "status",
-          "monthlyCap",
-          "spendMtd"
-        ]
+        "properties": {}
       },
-      "CreateModelConnectionDto": {
+      "InviteManyBody": {
         "type": "object",
-        "properties": {
-          "provider": {
-            "type": "string",
-            "enum": [
-              "anthropic",
-              "openai",
-              "gemini",
-              "openrouter"
-            ]
-          },
-          "label": {
-            "type": "string"
-          },
-          "apiKey": {
-            "type": "string",
-            "description": "Write-only. Encrypted at rest, never returned."
-          },
-          "monthlyCap": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "provider",
-          "label",
-          "apiKey",
-          "monthlyCap"
-        ]
+        "properties": {}
       },
-      "RotateKeyDto": {
+      "OverrideBody": {
         "type": "object",
-        "properties": {
-          "apiKey": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "apiKey"
-        ]
+        "properties": {}
       },
-      "BenchmarkRowDto": {
+      "ModelBody": {
         "type": "object",
-        "properties": {
-          "task": {
-            "type": "string"
-          },
-          "model": {
-            "type": "string"
-          },
-          "score": {
-            "type": "number"
-          },
-          "costPerRun": {
-            "type": "number"
-          },
-          "latencyMs": {
-            "type": "number"
-          },
-          "recommended": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "task",
-          "model",
-          "score",
-          "costPerRun",
-          "latencyMs",
-          "recommended"
-        ]
+        "properties": {}
       },
-      "RoutingExportDto": {
+      "HookBody": {
         "type": "object",
-        "properties": {
-          "generatedAt": {
-            "type": "string"
-          },
-          "routes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "generatedAt",
-          "routes"
-        ]
+        "properties": {}
       },
-      "IntegrationDto": {
+      "TrainBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "availableFrom": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "category",
-          "status",
-          "availableFrom"
-        ]
+        "properties": {}
       },
-      "TestConnectionResult": {
+      "AssignBody": {
         "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean"
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "ok"
-        ]
+        "properties": {}
       },
-      "ApiKeyDto": {
+      "ProgBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "prefix": {
-            "type": "string"
-          },
-          "scopes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "createdAt": {
-            "type": "string"
-          },
-          "revokedAt": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "prefix",
-          "scopes",
-          "createdAt"
-        ]
+        "properties": {}
       },
-      "CreateApiKeyDto": {
+      "ShareBody": {
         "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "scopes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "name",
-          "scopes"
-        ]
+        "properties": {}
       },
-      "ApiKeyCreated": {
+      "FileBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "prefix": {
-            "type": "string"
-          },
-          "scopes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "createdAt": {
-            "type": "string"
-          },
-          "revokedAt": {
-            "type": "string"
-          },
-          "secret": {
-            "type": "string",
-            "description": "Shown once. Stored hashed."
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "prefix",
-          "scopes",
-          "createdAt",
-          "secret"
-        ]
+        "properties": {}
       },
-      "WebhookDto": {
+      "TokenBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          },
-          "events": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "active": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "url",
-          "events",
-          "active"
-        ]
+        "properties": {}
       },
-      "CreateWebhookDto": {
+      "ConnectBody": {
         "type": "object",
-        "properties": {
-          "url": {
-            "type": "string"
-          },
-          "events": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "url",
-          "events"
-        ]
+        "properties": {}
       },
-      "WebhookDeliveryDto": {
+      "SettingsBody": {
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "webhookId": {
-            "type": "string"
-          },
-          "event": {
-            "type": "string"
-          },
-          "status": {
-            "type": "number"
-          },
-          "attempts": {
-            "type": "number"
-          },
-          "at": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "webhookId",
-          "event",
-          "status",
-          "attempts",
-          "at"
-        ]
+        "properties": {}
       },
-      "ActivityEventDto": {
+      "BenchBody": {
         "type": "object",
-        "properties": {
-          "family": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "source": {
-            "type": "string"
-          },
-          "actor": {
-            "type": "string"
-          },
-          "team": {
-            "type": "string"
-          },
-          "tool": {
-            "type": "string"
-          },
-          "model": {
-            "type": "string"
-          },
-          "tokens": {
-            "type": "number"
-          },
-          "cost": {
-            "type": "number"
-          },
-          "at": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "family",
-          "name",
-          "source",
-          "at"
-        ]
+        "properties": {}
       },
-      "IngestEvents": {
+      "LinkBody": {
         "type": "object",
-        "properties": {
-          "events": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ActivityEventDto"
-            }
-          }
-        },
-        "required": [
-          "events"
-        ]
+        "properties": {}
       },
-      "UsageDto": {
+      "VerifyBody": {
         "type": "object",
-        "properties": {
-          "plan": {
-            "type": "string"
-          },
-          "simulationsUsed": {
-            "type": "number"
-          },
-          "simulationsLimit": {
-            "type": "number"
-          },
-          "overage": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "plan",
-          "simulationsUsed",
-          "simulationsLimit",
-          "overage"
-        ]
+        "properties": {}
+      },
+      "OrgBody": {
+        "type": "object",
+        "properties": {}
       }
     }
   }
