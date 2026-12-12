@@ -1,22 +1,38 @@
 # Candexa
 
-| Folder | What | Live at |
-|---|---|---|
-| `web/` | Marketing website (Node/Express `server.js` + static `public/`) | https://candexa.ai |
-| `app/` | Web app (coming soon) | https://app.candexa.ai |
+**AI-first evaluation and training.** Candexa measures how well each person works with AI on your own work, then trains them to the next level, from Ready to Executive.
 
-## Website hosting
-- DigitalOcean droplet **candexa-web** (FRA1, Ubuntu 24.04), app in `/opt/candexa/app`, runs as systemd unit `candexa` on port 3000.
-- **Caddy** terminates HTTPS and proxies to the app (`web/Caddyfile`). DNS for candexa.ai is on Cloudflare.
-- Secrets live only on the server in `/opt/candexa/.env` (keys listed in `web/.env.example`). Never commit them.
+Learn more at [candexa.ai](https://candexa.ai).
 
-## Deploy the website
+## What is in this repository
+
+| Folder | What it is |
+|---|---|
+| `web/` | The public website at [candexa.ai](https://candexa.ai) |
+| `app/` | Placeholder for the Candexa app |
+
+## Get started
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
 ```bash
-# on the droplet, as root
-cd /root/candexa-repo && git pull && bash web/deploy.sh
+git clone https://github.com/DWatchOrg/Candexa-AI.git
+cd Candexa-AI/web
+npm install
+npm start
 ```
 
-## Social link previews
-Every page carries Open Graph + Twitter tags pointing to `public/assets/og-image.jpg` (1200x630).
-Regenerate the image after changing the hero copy: `python3 web/tools/og/make_og.py`.
-After a change, refresh caches with LinkedIn Post Inspector and the Facebook Sharing Debugger (also covers WhatsApp).
+Open http://localhost:3000. The website runs locally without any keys or accounts. Features that need a service, such as email or payments, stay switched off until you configure them. `web/.env.example` lists the optional settings. Copy it to `.env` and fill in only what you need. Never commit a `.env` file.
+
+## Contributing
+
+Contributions are welcome: fixes, copy improvements, accessibility and performance work, and ideas. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change.
+
+## Reporting a problem
+
+- **A bug or an idea:** open a GitHub issue.
+- **A security concern:** please do not open a public issue. Email geo@candexa.ai and we will respond as soon as we can.
+
+## About
+
+Candexa is built by the Candexa team. Questions or partnerships: [candexa.ai](https://candexa.ai).
