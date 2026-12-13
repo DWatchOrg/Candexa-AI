@@ -183,6 +183,9 @@ app.post('/api/waitlist', rateLimit, async (req, res) => {
         html: `<p>Someone just joined the Candexa waitlist (#${count}).</p>${table({ Email: email, Name: row.name, Company: row.company, Role: row.role, ...extra })}`,
       }).catch((e) => console.error(e));
     }
+    // Also tell the Candexa platform, so the person shows up in Super admin > Pilot access. Best effort: the form never fails because of this.
+    fetch(`${process.env.PLATFORM_API_URL || 'https://api.candexa.ai'}/v1/pilot/request`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, name: row.name || undefined, company: row.company || undefined, role: row.role || undefined }), signal: AbortSignal.timeout(5000) })
+      .catch((e) => console.error('[waitlist->platform]', e.message));
     res.json({ ok: true, alreadyJoined: !isNew });
   } catch (e) {
     console.error('[waitlist]', e);
