@@ -23,14 +23,14 @@ for f in sorted(p for p in D.glob('*.html') if not p.name.endswith('.dc.html')):
              + (f'<link rel="canonical" href="{url}">\n' if name not in ('404', 'success') else '<meta name="robots" content="noindex">\n') +
              '<meta property="og:type" content="website">\n'
              '<meta property="og:site_name" content="Candexa">\n'
-             f'<meta property="og:title" content="{e(title)}">\n'
-             f'<meta property="og:description" content="{e(desc)}">\n'
+             f'<meta property="og:title" content="{e(TAG)}">\n'
+             f'<meta property="og:description" content="{e(TAG)}">\n'
              f'<meta property="og:url" content="{url}">\n'
              '<meta property="og:image" content="https://candexa.ai/assets/og-image.jpg">\n'
              '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
              '<meta name="twitter:card" content="summary_large_image">\n'
-             f'<meta name="twitter:title" content="{e(title)}">\n'
-             f'<meta name="twitter:description" content="{e(desc)}">\n'
+             f'<meta name="twitter:title" content="{e(TAG)}">\n'
+             f'<meta name="twitter:description" content="{e(TAG)}">\n'
              '<meta name="twitter:image" content="https://candexa.ai/assets/og-image.jpg">\n'
              '<!--/seo-->')
     s = re.sub(r'\n?<!--seo-->.*?<!--/seo-->', '', s, flags=re.S)
