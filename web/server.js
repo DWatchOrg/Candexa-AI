@@ -284,6 +284,8 @@ app.get('/admin', adminAuth, async (_req, res) => {
 
 // ---------- Static site ----------
 const pub = path.join(__dirname, 'public');
+// Social images: public, and readable by a browser script on another site, so the posting run can attach the same file on every platform.
+app.use('/social', (req, res, next) => { res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Cache-Control', 'no-cache'); next(); });
 app.use(express.static(pub, { extensions: ['html'], maxAge: '1h', setHeaders: (res, f) => { if (f.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache'); } }));
 app.use((req, res) => {
   const nf = path.join(pub, '404.html');
