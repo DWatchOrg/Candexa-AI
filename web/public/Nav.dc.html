@@ -52,7 +52,7 @@ class Component extends DCLogic {
   renderVals() {
     const a = this.props.active || 'home';
     const desktop = this.state.w >= 980;
-    const links = [['product', 'Platform', '/product'], ['how', 'How it works', '/product#how'], ['why', 'Why Candexa', '/why'], ['pricing', 'Pricing', '/pricing']]
+    const links = [['product', 'Platform', '/product'], ['how', 'How it works', '/product#how'], ['why', 'Why Candexa', '/why'], ['pricing', 'Pricing', '/pricing'], ['blog', 'Blog', '/blog/']]
       .map(([k, label, href]) => ({ label, href, color: a === k ? '#20191D' : '#5E5358', bg: a === k ? 'rgba(32,25,29,.06)' : 'transparent' }));
     const solid = this.state.scrolled || this.state.open;
     return {
