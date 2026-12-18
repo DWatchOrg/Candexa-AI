@@ -1,0 +1,3 @@
+module.exports=[85375,a=>{"use strict";var b=a.i(87924),c=a.i(2230);a.s(["default",0,function(){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(c.K,{title:"Usage",blurb:"Platform totals only. No organisation data is shown here."}),(0,b.jsxs)("div",{className:"cx-grid cx-grid--kpi",children:[(0,b.jsx)(c.L,{label:"Organisations",value:"—"}),(0,b.jsx)(c.L,{label:"Simulations run (30d)",value:"—"}),(0,b.jsx)(c.L,{label:"Active seats",value:"—"}),(0,b.jsx)(c.L,{label:"Model calls (customer keys)",value:"—"})]})]})}])}];
+
+//# sourceMappingURL=app_src_app_%28app%29_app_super_page_tsx_10107rx-0_lei._.js.map

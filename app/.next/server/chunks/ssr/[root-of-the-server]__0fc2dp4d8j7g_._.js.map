@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../app/src/app/icon.png.mjs%20%28structured%20image%20object%29"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 150, height: 197 }\n"],"names":["src","width","height"],"mappings":"MACe,CAAEA,IADjB,AACiBA,EADjB,CAAA,CAAA,OACiBA,OAAG,CAAEC,MAAO,IAAKC,OAAQ,GAAI"}},
+    {"offset": {"line": 0, "column": 112}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 136}, "map": {"version":3,"sources":["../../../../../app/src/app/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\n// The marketing site is web/ (candexa.ai). This app serves app.candexa.ai.\nexport default function Root() { redirect('/sign-in'); }\n"],"names":["Root"],"mappings":"AAAA,EAAA,CAAA,CAAA,OAAA,IAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EAAS,CAAA,EAAA,EAAA,QAAQ,EAAC,WAAa"}},
+    {"offset": {"line": 0, "column": 222}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 229}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 373}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 380}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 476}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 483}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 511}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

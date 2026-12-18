@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../app/src/app/%28app%29/app/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\nexport default function Index() { redirect('/app/dashboard'); }\n"],"names":["Index"],"mappings":"AAAA,EAAA,CAAA,CAAA,OAAA,IAAA,EAAA,EAAA,CAAA,CAAA,wBACe,SAASA,EAAU,CAAA,EAAA,EAAA,QAAQ,EAAC,iBAAmB"}},
+    {"offset": {"line": 0, "column": 131}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 155}, "map": {"version":3,"sources":["../../../../../app/src/app/icon.png.mjs%20%28structured%20image%20object%29"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 150, height: 197 }\n"],"names":["src","width","height"],"mappings":"MACe,CAAEA,IADjB,AACiBA,EADjB,CAAA,CAAA,OACiBA,OAAG,CAAEC,MAAO,IAAKC,OAAQ,GAAI"}},
+    {"offset": {"line": 0, "column": 228}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 235}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 379}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 386}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 414}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 421}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 517}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

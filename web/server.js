@@ -1,4 +1,4 @@
-// Candexa website + backend (DigitalOcean droplet)
+// Candexa website + backend
 // Serves the static site from ./public and the API under /api.
 import express from 'express';
 import pg from 'pg';

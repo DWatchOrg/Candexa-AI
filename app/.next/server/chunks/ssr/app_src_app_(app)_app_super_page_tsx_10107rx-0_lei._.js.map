@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../app/src/app/%28app%29/app/super/page.tsx"],"sourcesContent":["'use client';\nimport { Kpi, PageHeader } from '@/components/ui';\n\n// Super admin: platform totals only, no organisation data (design: \"Super admin console\").\nexport default function Super() {\n  return (\n    <>\n      <PageHeader title=\"Usage\" blurb=\"Platform totals only. No organisation data is shown here.\" />\n      <div className=\"cx-grid cx-grid--kpi\">\n        <Kpi label=\"Organisations\" value=\"—\" /><Kpi label=\"Simulations run (30d)\" value=\"—\" /><Kpi label=\"Active seats\" value=\"—\" /><Kpi label=\"Model calls (customer keys)\" value=\"—\" />\n      </div>\n    </>\n  );\n}\n"],"names":["Super","title","blurb","className","label","value"],"mappings":"iBACA,EAAA,EAAA,CAAA,CAAA,uBAGe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAA,EAAA,QAAA,CAAA,WACE,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAU,CAAA,CAACC,MAAM,QAAQC,MAAM,8DAChC,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAU,iCACb,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAG,CAAA,CAACC,MAAM,gBAAgBC,MAAM,MAAM,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAG,CAAA,CAACD,MAAM,wBAAwBC,MAAM,MAAM,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAG,CAAA,CAACD,MAAM,eAAeC,MAAM,MAAM,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAG,CAAA,CAACD,MAAM,8BAA8BC,MAAM,WAInL"}},
+    {"offset": {"line": 0, "column": 519}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

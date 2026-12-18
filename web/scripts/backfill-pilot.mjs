@@ -1,6 +1,6 @@
 // One-off: copies everyone who already joined the waitlist or asked for a demo into the platform's Pilot access list (Super admin > Pilot access).
 // Safe to run twice: the platform keeps one row per email and never changes an approved person. Prints counts only, never emails.
-// Run on the droplet:  set -a; . /opt/candexa/.env; set +a; cd /opt/candexa/app && node scripts/backfill-pilot.mjs
+// Run on the server with the production environment loaded.
 import pg from 'pg';
 const url = process.env.DATABASE_URL; if (!url) { console.error('DATABASE_URL missing'); process.exit(1); }
 const pool = new pg.Pool({ connectionString: url.replace(/[?&]sslmode=[^&]*/, ''), ssl: url.includes('localhost') ? false : { rejectUnauthorized: false } });
