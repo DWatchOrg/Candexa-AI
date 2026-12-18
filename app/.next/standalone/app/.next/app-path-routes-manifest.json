@@ -1,0 +1,15 @@
+{
+  "/(app)/app/[page]/page": "/app/[page]",
+  "/(app)/app/page": "/app",
+  "/(app)/app/super/page": "/app/super",
+  "/(auth)/sign-in/page": "/sign-in",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/auth/callback/page": "/auth/callback",
+  "/auth/verify/page": "/auth/verify",
+  "/c/[code]/page": "/c/[code]",
+  "/dc/page": "/dc",
+  "/icon.png/route": "/icon.png",
+  "/open/sign-in/page": "/open/sign-in",
+  "/page": "/"
+}

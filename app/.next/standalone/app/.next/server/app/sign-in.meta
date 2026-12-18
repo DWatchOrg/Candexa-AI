@@ -1,0 +1,38 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(auth)/layout,_N_T_/(auth)/sign-in/layout,_N_T_/(auth)/sign-in/page,_N_T_/sign-in"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/!KGF1dGgp/sign-in/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/abb1726a6c89718074aeaa31a83f0bd2d0c19545beae14051db4b4f0cd5a83f0/$/sign-in",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(auth)/sign-in/page"
+    },
+    "isFallback": false
+  }
+}
