@@ -1,7 +1,3 @@
-{
-	email geojax90@gmail.com
-}
-
 candexa.ai, www.candexa.ai {
 	encode zstd gzip
 	@www host www.candexa.ai

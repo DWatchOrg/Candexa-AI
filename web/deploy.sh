@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Deploy candexa.ai from this repo onto the droplet. Run as root on the droplet:
-#   cd /root/candexa-repo && git pull && bash web/deploy.sh
+# Deploys the website. Run by the team on the server; steps are documented privately.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; APP=/opt/candexa/app
 id candexa >/dev/null 2>&1 || useradd -r -m -d /opt/candexa -s /usr/sbin/nologin candexa
