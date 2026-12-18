@@ -13,7 +13,7 @@ const env = process.env;
 const PORT = Number(env.PORT || 3000);
 const BASE_URL = (env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const CALENDLY_URL = env.CALENDLY_URL || 'https://calendly.com/geo-candexa/30min';
-const NOTIFY_EMAIL = env.NOTIFY_EMAIL || 'geojax90@gmail.com';
+const NOTIFY_EMAIL = env.NOTIFY_EMAIL || 'geo@candexa.ai';
 const FROM_EMAIL = env.FROM_EMAIL || 'Candexa <notifications@updates.candexa.ai>';
 
 // Stripe prices (live mode). Annual = 10x monthly ("2 months free").
