@@ -117,6 +117,7 @@ def head(title, desc, url, img=None, typ='website', extra=''):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/track.js" defer></script>
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="Candexa blog" href="{SITE}/blog/feed.xml">
 <meta property="og:type" content="{typ}">

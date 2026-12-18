@@ -28,6 +28,7 @@
 <meta name="twitter:image" content="https://candexa.ai/assets/og-image.jpg?v=2">
 <!--/seo-->
 <script src="/support.js"></script>
+<script src="/track.js"></script>
 </head>
 <body>
 <x-dc>
@@ -121,7 +122,7 @@ class Component extends DCLogic {
       dBg: demo ? '#20191D' : 'transparent', dFg: demo ? '#FEF9F5' : '#20191D', wBg: demo ? 'transparent' : '#20191D', wFg: demo ? '#20191D' : '#FEF9F5',
       pickDemo: () => this.setState({ mode: 'demo', done: false, err: '' }), pickWait: () => this.setState({ mode: 'wait', done: false, err: '' }),
       submitLabel: this.state.busy ? 'Sending…' : (demo ? 'Request my demo and pick a time' : 'Request Pilot'), hasErr: !!this.state.err, err: this.state.err || '',
-      submit: async e => { e.preventDefault(); if (this.state.busy) return; const post = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }; const fd = Object.fromEntries(new FormData(e.target)); const interests = Object.keys(this.state.picks).filter(k => this.state.picks[k]).join(', '); (window.dataLayer = window.dataLayer || []).push({ event: demo ? 'demo_request' : 'waitlist_signup', from: 'join_page' }); this.setState({ busy: true, err: '' }); try { const j = await post(demo ? '/api/demo' : '/api/waitlist', demo ? { ...fd, team_size: fd.size, interests } : { ...fd, source: 'join_page' }); if (demo && j.redirect) { window.location.href = j.redirect; return; } this.setState({ done: true, busy: false }); } catch (err) { this.setState({ busy: false, err: err.message }); } },
+      submit: async e => { e.preventDefault(); if (this.state.busy) return; const post = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }; const fd = Object.fromEntries(new FormData(e.target)); const interests = Object.keys(this.state.picks).filter(k => this.state.picks[k]).join(', '); (window.dataLayer = window.dataLayer || []).push({ event: demo ? 'demo_request' : 'waitlist_signup', from: 'join_page' }); this.setState({ busy: true, err: '' }); try { const j = await post(demo ? '/api/demo' : '/api/waitlist', demo ? { ...fd, team_size: fd.size, interests } : { ...fd, ...(window.cxTrack ? window.cxTrack('join_page') : { source: 'join_page' }) }); if (demo && j.redirect) { window.location.href = j.redirect; return; } this.setState({ done: true, busy: false }); } catch (err) { this.setState({ busy: false, err: err.message }); } },
       doneTitle: demo ? "You're booked in." : "You're on the list.",
       doneBody: demo ? "Taking you to our calendar to pick a time…" : "We'll be in touch as soon as a seat opens for your team.",
       reset: () => this.setState({ done: false }),
