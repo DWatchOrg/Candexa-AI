@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--seo-->
-<title>Book a demo or request a pilot · Candexa</title>
+<title>Book a demo or get started · Candexa</title>
 <meta name="description" content="See Candexa on your own work in a 30-minute demo, or request a pilot for early access.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://candexa.ai/join">
@@ -33,7 +33,7 @@
 <body>
 <x-dc>
 <helmet>
-<title>Book a demo or request a pilot · Candexa</title>
+<title>Book a demo or get started · Candexa</title>
 <meta name="description" content="See Candexa on your own work in a 30-minute demo, or request a pilot for early access.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@ input:focus,select:focus{box-shadow:inset 0 0 0 1.5px #C3540F !important}
     <div style="border-radius:28px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(32,25,29,.06),0 40px 80px -40px rgba(32,25,29,.4);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:22px">
       <div role="tablist" style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#FAF4EF;gap:4px">
         <button role="tab" onClick="{{ pickDemo }}" style="all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;font-size:15px;font-weight:500;background:{{ dBg }};color:{{ dFg }};transition:background .2s">Book a demo</button>
-        <button role="tab" onClick="{{ pickWait }}" style="all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;font-size:15px;font-weight:500;background:{{ wBg }};color:{{ wFg }};transition:background .2s">Request Pilot</button>
+        <button role="tab" onClick="{{ pickWait }}" style="all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;font-size:15px;font-weight:500;background:{{ wBg }};color:{{ wFg }};transition:background .2s">Get started</button>
       </div>
       <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:14px">
@@ -121,7 +121,7 @@ class Component extends DCLogic {
       points: demo ? ['A live work simulation built from one of your processes', 'A sample debrief with Agency Index and readiness level', 'A plan that fits your hiring and upskilling goals'] : ['Early access as new seats open', 'The free AI-First Starter for your team', 'Updates as new features ship'],
       dBg: demo ? '#20191D' : 'transparent', dFg: demo ? '#FEF9F5' : '#20191D', wBg: demo ? 'transparent' : '#20191D', wFg: demo ? '#20191D' : '#FEF9F5',
       pickDemo: () => this.setState({ mode: 'demo', done: false, err: '' }), pickWait: () => this.setState({ mode: 'wait', done: false, err: '' }),
-      submitLabel: this.state.busy ? 'Sending…' : (demo ? 'Request my demo and pick a time' : 'Request Pilot'), hasErr: !!this.state.err, err: this.state.err || '',
+      submitLabel: this.state.busy ? 'Sending…' : (demo ? 'Request my demo and pick a time' : 'Get started'), hasErr: !!this.state.err, err: this.state.err || '',
       submit: async e => { e.preventDefault(); if (this.state.busy) return; const post = async (url, body) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }; const fd = Object.fromEntries(new FormData(e.target)); const interests = Object.keys(this.state.picks).filter(k => this.state.picks[k]).join(', '); (window.dataLayer = window.dataLayer || []).push({ event: demo ? 'demo_request' : 'waitlist_signup', from: 'join_page' }); this.setState({ busy: true, err: '' }); try { const j = await post(demo ? '/api/demo' : '/api/waitlist', demo ? { ...fd, team_size: fd.size, interests } : { ...fd, ...(window.cxTrack ? window.cxTrack('join_page') : { source: 'join_page' }) }); if (demo && j.redirect) { window.location.href = j.redirect; return; } this.setState({ done: true, busy: false }); } catch (err) { this.setState({ busy: false, err: err.message }); } },
       doneTitle: demo ? "You're booked in." : "You're on the list.",
       doneBody: demo ? "Taking you to our calendar to pick a time…" : "We'll be in touch as soon as a seat opens for your team.",
